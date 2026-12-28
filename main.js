@@ -58,7 +58,7 @@ else{
   revealEls.forEach(function(el){io.observe(el);});
 }
 
-/* Animated counters (honest numbers only, from data-count) */
+/* Counters in the stats band */
 var counters=document.querySelectorAll("[data-count]");
 function runCounter(el){
   var target=parseInt(el.getAttribute("data-count"),10),start=null,dur=1300;
@@ -107,19 +107,4 @@ if(form){form.addEventListener("submit",function(e){
   var note=document.getElementById("form-note");
   if(note)note.textContent="Your email app should open with the request ready to send. If it does not, email hello@rankquantic.com directly.";
 });}
-
-/* Deep-link helpers for preview screenshots: #mega-services, #mega-portfolio, #drawer */
-function applyHash(){
-  var h=window.location.hash;
-  if(h==="#mega-services"||h==="#mega-portfolio"){
-    var target=document.querySelector('[data-mega="'+h.slice(6)+'"]');
-    if(target){target.classList.add("open");var b=target.querySelector(".nav-link");if(b)b.setAttribute("aria-expanded","true");}
-  }
-  if(h==="#drawer"&&drawer){
-    drawer.classList.add("open");overlay.classList.add("show");document.body.classList.add("no-scroll");
-    var first=drawer.querySelector(".drawer-toggle");
-    if(first){first.setAttribute("aria-expanded","true");var s=document.getElementById(first.getAttribute("aria-controls"));if(s)s.classList.add("open");}
-  }
-}
-applyHash();
 })();

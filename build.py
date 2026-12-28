@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
-"""RankQuantic static site generator v2. Plain HTML/CSS/JS, no dependencies.
-Design: modern agency pattern research (WebFX / NP Digital style mega menu,
-hero-led layout, bento cards, marquee, stats, accordion FAQ, mega footer).
-Google Stitch needs a Google sign-in, so it could not be run from here;
-patterns were adopted from agency research instead. See README.md.
+"""Builds the RankQuantic site into dist/. Plain HTML, CSS and JS.
+Run: python3 build.py
 """
 import json, os, html, shutil
 ROOT=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(ROOT,"dist")
@@ -15,14 +12,14 @@ MEGA_SERVICES="""
 <div class="mega" role="menu" aria-label="Services menu"><div class="mega-grid">
 <div><h4>Grow on Google</h4>
 <a class="mega-link" href="/services.html#local-seo"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><strong>Local SEO</strong><span>Service and location pages that match what nearby customers search.</span></span></a>
-<a class="mega-link" href="/services.html#gbp"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><strong>Google Business Profile</strong><span>Win the map pack, where most local calls come from.</span></span></a>
-<a class="mega-link" href="/services.html#web-design"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></span><span><strong>Website Design</strong><span>Fast, mobile-first websites built to turn visitors into enquiries.</span></span></a>
+<a class="mega-link" href="/services.html#gbp"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><strong>Google Business Profile</strong><span>The map results are where most local calls start.</span></span></a>
+<a class="mega-link" href="/services.html#web-design"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></span><span><strong>Website Design</strong><span>Quick to load on a phone, clear about prices and services, easy to call from.</span></span></a>
 </div>
 <div><h4>Start here</h4><div class="mega-list">
 <a href="/contact.html#audit">Free visibility audit<small>Website, Google profile and competitor check</small></a>
 <a href="/pricing.html">Pricing<small>Clear starting prices, exact quote after audit</small></a>
 <a href="/work.html">Portfolio<small>Live websites we designed and built</small></a>
-<a href="/about.html">Why RankQuantic<small>Honest work, reported clearly</small></a>
+<a href="/about.html">Why RankQuantic<small>Who we are and how we work</small></a>
 </div></div>
 <div class="mega-feature"><h4>Not sure where you stand?</h4>
 <p>Get the free audit first. We show exactly why competitors are getting your calls, and what to fix first.</p>
@@ -42,7 +39,7 @@ MEGA_PORTFOLIO="""
 <a href="/work.html#local">PackWorksCo and Skintastic<small>Packaging enquiries and clinic content</small></a>
 </div></div>
 <div class="mega-feature"><h4>Judge the work yourself</h4>
-<p>Every project is live right now. No stock screenshots, no invented case studies.</p>
+<p>Everything listed here is live. Open any of them and look around.</p>
 <a href="/work.html">View full portfolio &#8594;</a></div>
 </div></div>"""
 
@@ -106,11 +103,11 @@ def layout(title,meta,path,body,faqs=None):
 <footer><div class="wrap footer-grid">
 <div><a class="logo light" href="/"><span class="logo-mark">RQ</span><span class="logo-text">Rank<em>Quantic</em></span></a>
 <p>Local SEO and websites that turn Google searches into phone calls. Serving local businesses across the US, UK and Australia.</p>
-<p><a href="mailto:hello@rankquantic.com" style="display:inline;padding:0">hello@rankquantic.com</a></p></div>
+<p><a href="mailto:hello@rankquantic.com" class="footer-mail">hello@rankquantic.com</a></p></div>
 <div><h3>Services</h3><a href="/services.html#local-seo">Local SEO</a><a href="/services.html#gbp">Google Business Profile</a><a href="/services.html#web-design">Website Design</a><a href="/contact.html#audit">Free visibility audit</a><a href="/pricing.html">Pricing</a></div>
 <div><h3>Portfolio</h3><a href="/work.html">All live work</a><a href="/work.html#estimating">Construction and estimating</a><a href="/work.html#education">Education</a><a href="/work.html#local">Local businesses</a></div>
 <div><h3>Company</h3><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/contact.html#audit">Get my free audit</a><a href="/pricing.html">Pricing</a></div>
-</div><div class="wrap footer-bottom"><span>&copy; 2026 RankQuantic. All rights reserved.</span><span>No ranking guarantees. Honest work, reported clearly.</span></div></footer>
+</div><div class="wrap footer-bottom"><span>&copy; 2026 RankQuantic. All rights reserved.</span><span>No ranking guarantees. Who we are and how we work.</span></div></footer>
 <a class="sticky-cta" href="/contact.html#audit">Get my free audit</a>
 <script src="/main.js" defer></script></body></html>"""
 
@@ -118,7 +115,7 @@ def faq_html(faqs):
     items="".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faqs)
     return f'<section class="section"><div class="wrap narrow"><p class="eyebrow reveal">Questions</p><h2 class="reveal">Before you ask, here are the honest answers</h2><div class="faq reveal">{items}</div></div></section>'
 
-def cta(title="Find out exactly why competitors are getting your calls",text="Get a free website and Google visibility audit. We check your site, your Google profile and the competitors above you, then send a plain-English list of what to fix first. No obligation, no pressure call."):
+def cta(title="Find out exactly why competitors are getting your calls",text="Get a free website and Google visibility audit. We check your site, your Google profile and the competitors above you, then send you the list of what we would fix first, in order. Read it, use it yourself if you like. Nobody will chase you."):
     return f'<section class="cta-band"><div class="wrap cta-inner"><div class="reveal"><h2>{title}</h2><p>{text}</p></div><a class="btn btn-light reveal" href="/contact.html#audit">Claim my free audit</a></div></section>'
 
 def work_card(tag,name,desc,url=None,visual="",vclass=""):
@@ -142,13 +139,13 @@ home_body=f"""
 <div>
 <span class="hero-badge"><i></i> Local SEO + websites for local businesses</span>
 <h1>Your competitors are getting the <span class="grad">calls that should be yours.</span></h1>
-<p class="lead">When someone nearby searches for what you do, Google shows three businesses first. If you are not one of them, that customer never knows you exist. We fix your website and your Google presence so the phone rings for you instead.</p>
+<p class="lead">Search for your own service in your own town. Three businesses show up on the map before anything else, and they split most of the calls between them. Our job is to get you into that group, and make sure your website does not waste the click when it comes.</p>
 <div class="hero-actions"><a class="btn" href="/contact.html#audit">Get my free audit</a><a class="btn btn-ghost" href="/work.html">See our work</a></div>
-<ul class="hero-points"><li>Free audit, no obligation</li><li>Pricing agreed before work</li><li>Plain-English monthly reporting</li></ul>
+<ul class="hero-points"><li>Free audit, no obligation</li><li>Pricing agreed before work</li><li>Monthly report you can actually read</li></ul>
 </div>
 <div class="glass-card reveal in">
 <p class="card-title">Where you need to be: the Google map pack</p>
-<p>Most local calls go to the first three businesses Google shows. Your free audit checks where you stand today.</p>
+<p>This is the bit of Google that matters for a local business. The audit starts by checking where you sit in it today, for the services that make you money.</p>
 <div class="serp-mock" aria-hidden="true">
 <div class="serp-search">&#128269; dentist near me</div>
 <div class="serp-row"><span class="pos">1</span> Competitor A <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
@@ -157,10 +154,10 @@ home_body=f"""
 <p class="serp-note">Illustration of the map pack, not a ranking promise.</p>
 </div>
 <ul class="check-list">
-<li><div><strong>Google Maps position</strong><span>Where you show for your money services</span></div></li>
-<li><div><strong>Website speed and mobile</strong><span>Why visitors leave before calling</span></div></li>
-<li><div><strong>Competitor gap</strong><span>What the businesses above you do right</span></div></li>
-<li><div><strong>Fix-first list</strong><span>The changes that matter, in priority order</span></div></li>
+<li><div><strong>Google Maps position</strong><span>Your position for each main service, town by town</span></div></li>
+<li><div><strong>Website speed and mobile</strong><span>Load time on a phone, and whether the call button is easy to find</span></div></li>
+<li><div><strong>Competitor gap</strong><span>Reviews, categories, pages - what the top three have that you do not</span></div></li>
+<li><div><strong>Fix-first list</strong><span>What to fix first, second and third, and what can wait</span></div></li>
 </ul>
 <a href="/contact.html#audit">Start with the free audit &#8594;</a>
 </div>
@@ -173,53 +170,53 @@ home_body=f"""
 <div class="stats">
 <div class="stat reveal"><b><span data-count="9">0</span></b><span>live portfolio websites</span></div>
 <div class="stat reveal d1"><b><span data-count="3">0</span></b><span>countries served: US, UK, AU</span></div>
-<div class="stat reveal d2"><b><span data-count="3">0</span></b><span>core services, done properly</span></div>
-<div class="stat reveal d3"><b><span data-count="1">0</span><em> free</em></b><span>audit before any pitch</span></div>
+<div class="stat reveal d2"><b><span data-count="3">0</span></b><span>services. We would rather do three well than sell you ten</span></div>
+<div class="stat reveal d3"><b><span data-count="0">0</span></b><span>ranking guarantees sold. Google decides that, not us</span></div>
 </div>
 </div></section>
 
 <section class="section alt"><div class="wrap">
 <p class="eyebrow reveal">Sound familiar?</p><h2 class="reveal">Good business. Invisible on Google.</h2>
 <div class="grid3">
-<article class="pain reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Referrals dried up</h3><p>Word of mouth used to fill the diary. Now customers Google first, and the businesses they find get the job.</p></article>
-<article class="pain reveal d1"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Your website does not convert</h3><p>It looks dated, loads slowly on phones, and visitors leave without calling. Traffic without calls is money wasted.</p></article>
-<article class="pain reveal d2"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>You paid for SEO before</h3><p>Monthly reports full of graphs, no extra calls, no clear answers. You deserve to know exactly what was done and why.</p></article>
+<article class="pain reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Referrals dried up</h3><p>Referrals still help, but most people check Google before they call anyone now - even when a friend gave them your name. If what they find looks thin, they keep scrolling.</p></article>
+<article class="pain reveal d1"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Your website does not convert</h3><p>Maybe it was fine five years ago. On a phone it takes ages to load, the number is buried at the bottom, and half the visitors never get that far.</p></article>
+<article class="pain reveal d2"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>You paid for SEO before</h3><p>A PDF full of graphs every month, and the phone no busier than before. When you asked what had actually been done, the answer was always vague.</p></article>
 </div></div></section>
 
 <section class="section"><div class="wrap">
-<p class="eyebrow reveal">What we do</p><h2 class="reveal">Three things, done properly</h2>
-<p class="section-lead reveal">No bloated packages. The free audit shows which of these matters most for your business, and we start there.</p>
+<p class="eyebrow reveal">What we do</p><h2 class="reveal">Three services. That is the whole list.</h2>
+<p class="section-lead reveal">We do not sell bundles padded out with things you do not need. The audit shows where your problem actually is, and we start with that one.</p>
 <div class="grid3">
-<article class="service-card reveal"><span class="num">01</span><h3>Local SEO</h3><p>Service and location pages built around what customers actually search, technical fixes, and content that answers buying questions.</p><a href="/services.html#local-seo">Local SEO details &#8594;</a></article>
-<article class="service-card reveal d1"><span class="num">02</span><h3>Google Business Profile</h3><p>Categories, services, photos, posts and review strategy, so you compete for the map pack where most calls come from.</p><a href="/services.html#gbp">Profile optimisation &#8594;</a></article>
-<article class="service-card reveal d2"><span class="num">03</span><h3>Websites that convert</h3><p>Fast, mobile-first websites with clear services, proof and one-tap calling. Built to turn searches into enquiries, not just look pretty.</p><a href="/services.html#web-design">Website design &#8594;</a></article>
+<article class="service-card reveal"><span class="num">01</span><h3>Local SEO</h3><p>Pages for each service and each town you cover, written around the searches that end in a phone call. Plus the unglamorous fixes - indexing, speed, broken links - that quietly hold sites back.</p><a href="/services.html#local-seo">Local SEO details &#8594;</a></article>
+<article class="service-card reveal d1"><span class="num">02</span><h3>Google Business Profile</h3><p>Right categories, services filled in properly, real photos, and a steady way of asking happy customers for reviews. Small things, but together they decide who shows on the map.</p><a href="/services.html#gbp">Profile optimisation &#8594;</a></article>
+<article class="service-card reveal d2"><span class="num">03</span><h3>Websites that convert</h3><p>A site that loads fast, says what you do and what it costs, and puts the call button where a thumb can reach it. Pretty is fine. Usable pays better.</p><a href="/services.html#web-design">Website design &#8594;</a></article>
 </div></div></section>
 
 <section class="section alt"><div class="wrap">
-<p class="eyebrow reveal">How it works</p><h2 class="reveal">Audit. Fix. Rank. Report.</h2>
+<p class="eyebrow reveal">How it works</p><h2 class="reveal">How working with us goes</h2>
 <div class="steps">
-<div class="reveal"><span>1</span><h3>Free audit</h3><p>We find what is holding you back and what competitors do better.</p></div>
-<div class="reveal d1"><span>2</span><h3>Fix the foundations</h3><p>Website, Google profile and tracking set up correctly first.</p></div>
-<div class="reveal d2"><span>3</span><h3>Build visibility</h3><p>Pages, content and local signals that move you up the map and search results.</p></div>
-<div class="reveal d3"><span>4</span><h3>Report honestly</h3><p>Monthly numbers you can understand: visibility, calls and enquiries.</p></div>
+<div class="reveal"><span>1</span><h3>Free audit</h3><p>We look at your site, your Google profile and the three businesses above you. You get the findings either way.</p></div>
+<div class="reveal d1"><span>2</span><h3>Fix the foundations</h3><p>Before chasing rankings, we sort the basics: profile, site speed, call tracking, pages that match your services.</p></div>
+<div class="reveal d2"><span>3</span><h3>Build visibility</h3><p>New service and location pages, reviews coming in steadily, links from places that make sense for your trade.</p></div>
+<div class="reveal d3"><span>4</span><h3>Report honestly</h3><p>Once a month: where you rank, how many calls and enquiries came in, and what we did. Short enough to read with a coffee.</p></div>
 </div></div></section>
 
 <section class="section"><div class="wrap">
 <p class="eyebrow reveal">Portfolio</p><h2 class="reveal">Live websites we designed, built and grow</h2>
-<p class="section-lead reveal">Real businesses, real websites, live right now. Click through and judge the work yourself - no stock screenshots, no invented case studies.</p>
-<div class="grid2" style="margin-top:44px">
+<p class="section-lead reveal">These are sites we built or look after, and every one of them is live today. Click through. If the work does not convince you, the sales pitch should not either.</p>
+<div class="grid2 grid-gap-top">
 {work_card("Construction services - US","F&K Estimatings","Design, development, SEO structure and a quote funnel across hundreds of trade and location pages, with a CRM for enquiries.","https://fandkestimatings.us","F&K Estimatings")}
 {work_card("Construction services - US","Estimacraft","Brand website with service, state and city pages, quote forms on every page and a daily content system.","https://estimacraft.com","Estimacraft","v2")}
 {work_card("Online education","The Quran Education","Course and location pages, enrolment funnel and learning platform for students in multiple countries.","https://thequraneducation.com","The Quran Education","v3")}
 {work_card("Local retail - Singapore","Kinghall","Local business website with product and promotion pages, built for neighbourhood search visibility.","https://kinghall.com","Kinghall","v4")}
 </div>
-<p style="margin-top:34px" class="reveal"><a class="btn btn-outline" href="/work.html">View full portfolio</a></p>
+<p class="reveal btn-row"><a class="btn btn-outline" href="/work.html">View full portfolio</a></p>
 </div></section>
 
 <section class="section alt"><div class="wrap split">
 <div class="reveal"><p class="eyebrow">Why RankQuantic</p><h2>You talk to the person doing the work</h2>
-<p>No account-manager telephone game. The person who audits your site is the person who fixes it, and you can ask direct questions and get direct answers.</p>
-<ul class="ticks"><li>Plain-English reporting, every month</li><li>No long lock-in contracts to start</li><li>No invented numbers, ever</li><li>Pricing agreed before work begins</li></ul></div>
+<p>There is no account manager passing messages back and forth. Whoever audits your site does the work on it, so when you ask why something was done a certain way, you get the real reason.</p>
+<ul class="ticks"><li>A short monthly report, written for humans</li><li>No long lock-in contracts to start</li><li>Numbers we can show you the source of</li><li>Pricing agreed before work begins</li></ul></div>
 <div class="proof-card reveal d1"><h3>Websites we build and manage</h3>
 <p>Real, live websites across construction, education and local services:</p>
 <ul><li><a href="https://fandkestimatings.us" rel="noopener">fandkestimatings.us <span>&#8599;</span></a></li>
@@ -236,12 +233,12 @@ SERVICES_FAQS=[("Can I start with just one service?","Yes. Many clients start wi
 ("Do you write the content?","Yes. Service pages, location pages and FAQs are written for your customers first and search engines second, and you approve them before anything goes live."),
 ("Will I own my website?","Yes. Your domain, your website, your Google profile. If you ever leave, everything stays with you.")]
 services_body=f"""
-<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Services</p><h1>Everything a local business needs to get found and get called</h1><p class="lead">Start where the audit says it matters most. No bloated packages, no services you do not need.</p><a class="btn" href="/contact.html#audit">Get my free audit</a></div></section>
-<section class="section" id="local-seo"><div class="wrap split"><div class="reveal"><p class="eyebrow">Local SEO</p><h2>Show up when nearby customers search</h2><p>Most local searches end in a call to one of the first businesses shown. We build the pages and signals that put you in that group for your highest-value services.</p></div>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Services</p><h1>Everything a local business needs to get found and get called</h1><p class="lead">Most clients start with one of these, not all three. The audit tells us which one is costing you work right now.</p><a class="btn" href="/contact.html#audit">Get my free audit</a></div></section>
+<section class="section" id="local-seo"><div class="wrap split"><div class="reveal"><p class="eyebrow">Local SEO</p><h2>Show up when nearby customers search</h2><p>Think about how you find a plumber or a dentist. You look at the first few results, check the reviews, and call one. Local SEO is about being in that shortlist for the jobs worth having.</p></div>
 <ul class="ticks card-list reveal d1"><li>Keyword and competitor research for your area</li><li>Service and location pages that match buying intent</li><li>Technical fixes: speed, structure, indexing</li><li>Internal linking and content that answers real questions</li><li>Monthly visibility and enquiry reporting</li></ul></div></section>
-<section class="section alt" id="gbp"><div class="wrap split"><div class="reveal"><p class="eyebrow">Google Business Profile</p><h2>Win the map pack, where the calls are</h2><p>For most local businesses the map results produce more calls than the website. We set your profile up to compete properly.</p></div>
+<section class="section alt" id="gbp"><div class="wrap split"><div class="reveal"><p class="eyebrow">Google Business Profile</p><h2>Win the map pack, where the calls are</h2><p>For a lot of trades and clinics, the Google profile brings in more calls than the website does. It is also the part most businesses set up once and never touch again.</p></div>
 <ul class="ticks card-list reveal d1"><li>Correct categories, services and service areas</li><li>Photos, posts and Q&amp;A that build trust</li><li>Review generation process that stays within Google rules</li><li>Spam and duplicate listing cleanup guidance</li></ul></div></section>
-<section class="section" id="web-design"><div class="wrap split"><div class="reveal"><p class="eyebrow">Website design and development</p><h2>A website that turns visitors into enquiries</h2><p>Fast on phones, clear about what you do, and built so calling you is the easiest next step. Every page has a job.</p></div>
+<section class="section" id="web-design"><div class="wrap split"><div class="reveal"><p class="eyebrow">Website design and development</p><h2>A website that turns visitors into enquiries</h2><p>Your website has about five seconds to convince someone they have found the right business. We build pages that use those seconds well: service, area, price guidance, proof, call button.</p></div>
 <ul class="ticks card-list reveal d1"><li>Mobile-first, fast-loading design</li><li>Service pages written to convert</li><li>Click-to-call, quote forms and booking links</li><li>SEO foundations built in from day one</li><li>You own the domain and the site</li></ul></div></section>
 {faq_html(SERVICES_FAQS)}{cta()}
 """
@@ -250,9 +247,9 @@ PRICING_FAQS=[("Are these fixed prices?","They are starting points. Your exact q
 ("Is there a contract?","We recommend an initial 3-month term for SEO because results take time, then rolling monthly. Website projects are fixed-scope with milestones."),
 ("What if I only need a website?","That is fine. Website-only projects start from $1,499 depending on pages and features. The audit still comes free so the site is built on the right foundations.")]
 pricing_body=f"""
-<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Pricing</p><h1>Clear starting prices. Exact quote after your free audit.</h1><p class="lead">You should know the ballpark before we ever talk. Final pricing depends on your market, and it is agreed before work begins.</p></div></section>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Pricing</p><h1>Clear starting prices. Exact quote after your free audit.</h1><p class="lead">Nobody likes getting on a call just to find out a price. So here are the starting points. Your market decides the final number, and we agree it in writing before anything starts.</p></div></section>
 <section class="section"><div class="wrap">
-<div style="text-align:center" class="reveal"><div class="price-toggle" role="group" aria-label="Pricing type">
+<div class="reveal center"><div class="price-toggle" role="group" aria-label="Pricing type">
 <button class="active" data-mode="all" aria-pressed="true">All</button>
 <button data-mode="monthly" aria-pressed="false">Monthly SEO</button>
 <button data-mode="oneoff" aria-pressed="false">One-off website</button>
@@ -268,10 +265,10 @@ pricing_body=f"""
 """
 
 work_body=f"""
-<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Portfolio</p><h1>Real websites, designed, built and grown by us</h1><p class="lead">No stock screenshots and no invented case studies. These are live websites we built or manage across construction, education, retail and local services. Click through and judge the work yourself.</p><a class="btn" href="/contact.html#audit">Get my free audit</a></div></section>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Portfolio</p><h1>Real websites, designed, built and grown by us</h1><p class="lead">Everything below is live. Construction firms, an education provider, a Singapore retailer, a clinic. Open a few and see how they load, how they read, how easy they are to contact.</p><a class="btn" href="/contact.html#audit">Get my free audit</a></div></section>
 <section class="section" id="estimating"><div class="wrap">
 <p class="eyebrow reveal">Construction and estimating brands</p><h2 class="reveal">Websites built to win quote requests</h2>
-<div class="grid2" style="margin-top:44px">
+<div class="grid2 grid-gap-top">
 {work_card("Design - Development - SEO - CRM","F&K Estimatings","A large US estimating services website: trade and location page structure, pricing and samples pages, quote funnel on every service, and a CRM to handle enquiries. Ongoing SEO, content and design work.","https://fandkestimatings.us","F&K Estimatings")}
 {work_card("Design - Development - SEO - Content","Estimacraft","A construction estimating brand built from launch: service, state and Texas city pages, quote forms throughout, pricing pages and a daily social and content system.","https://estimacraft.com","Estimacraft","v2")}
 {work_card("Design - Development - SEO","BuildMetricUSA","Estimating services website with service and location structure, quote forms and ongoing search visibility work.",None,"BuildMetricUSA","v3")}
@@ -279,19 +276,19 @@ work_body=f"""
 </div></div></section>
 <section class="section alt" id="education"><div class="wrap">
 <p class="eyebrow reveal">Education</p><h2 class="reveal">Course pages and enrolment funnels</h2>
-<div class="grid2" style="margin-top:44px">
+<div class="grid2 grid-gap-top">
 {work_card("Design - Development - SEO - LMS","The Quran Education","Online education provider serving multiple countries: course and location pages, enrolment funnel and a learning platform for students and teachers.","https://thequraneducation.com","The Quran Education","v3")}
 {work_card("Design - Development - SEO","Quran Nest","Online classes website with course pricing, free trial funnel and search pages for parents looking for teachers.",None,"Quran Nest","v2")}
 </div></div></section>
 <section class="section" id="local"><div class="wrap">
 <p class="eyebrow reveal">Local businesses and e-commerce</p><h2 class="reveal">Websites for neighbourhood customers</h2>
-<div class="grid2" style="margin-top:44px">
+<div class="grid2 grid-gap-top">
 {work_card("Design - Development - SEO","Kinghall","Singapore local retail website: product and promotion pages, seasonal campaigns and neighbourhood search visibility work.","https://kinghall.com","Kinghall","v4")}
 {work_card("Design - Development - Forms","PackWorksCo","Custom packaging website with product pages and direct enquiry forms wired to the business inbox.","https://packworksco.com","PackWorksCo")}
 {work_card("Content - SEO","Skintastic","Aesthetic clinic content system: a daily blog programme written around the searches local patients actually make.","https://skintastic.com.pk","Skintastic","v2")}
-<article class="work-card reveal"><div class="work-browser"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="work-visual" style="background:linear-gradient(140deg,#e85a0c,#ff8a3d)">Next project: yours</div><div class="work-body"><p class="tag">Your business here</p><h3>Start with the free audit</h3><p>We will show you exactly what your website and Google presence need, then build it properly.</p><a href="/contact.html#audit">Claim my free audit &#8594;</a></div></article>
+<article class="work-card reveal"><div class="work-browser"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="work-visual v-cta">Next project: yours</div><div class="work-body"><p class="tag">Your business here</p><h3>Start with the free audit</h3><p>We will show you exactly what your website and Google presence need, then build it with you.</p><a href="/contact.html#audit">Claim my free audit &#8594;</a></div></article>
 </div>
-<div class="honest-box reveal"><h3>Why no big result numbers here?</h3><p>Because agencies invent them constantly, and you cannot verify them. We would rather show you live work, audit your market honestly, and report your own numbers monthly once we start.</p></div>
+<div class="honest-box reveal"><h3>Why no big result numbers here?</h3><p>You have seen those pages: 412% more traffic, 8x more leads, no dates, no source. We cannot prove numbers like that for someone else's business, so we do not print them. What we will do is report your numbers, from your own accounts, every month.</p></div>
 </div></section>
 {cta()}
 """
@@ -300,16 +297,16 @@ about_body=f"""
 <section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">About</p><h1>A small agency that answers straight</h1><p class="lead">RankQuantic exists for one reason: local businesses lose customers every day to competitors who are simply easier to find on Google. We fix that.</p></div></section>
 <section class="section"><div class="wrap narrow prose">
 <h2 class="reveal">How we work</h2>
-<p class="reveal">We build and manage websites and search presence for service businesses, from construction firms with hundreds of pages to local clinics and trades. That mix taught us what actually moves the phone: correct foundations, pages that match what customers search, a Google profile that competes, and reporting that shows enquiries, not vanity graphs.</p>
+<p class="reveal">Most of our week is spent inside Search Console, Google Business Profiles and half-finished websites. The portfolio runs from estimating firms with hundreds of pages to a single-location clinic, and the lesson repeats itself: the businesses that get calls are not always the best at the job. They are the easiest to find, and the easiest to contact once found.</p>
 <h2 class="reveal">What we will not do</h2>
-<ul class="ticks reveal"><li>Promise rankings nobody can guarantee</li><li>Lock you into long contracts before proving value</li><li>Hide behind jargon in monthly reports</li><li>Invent testimonials, reviews or result numbers</li></ul>
+<ul class="ticks reveal"><li>Promise rankings nobody can guarantee</li><li>Lock you into long contracts before proving value</li><li>Send reports designed to look busy instead of say something</li><li>Print testimonials or results we cannot back up</li></ul>
 <h2 class="reveal">What you can expect</h2>
 <ul class="ticks reveal"><li>A free audit before any pitch</li><li>Pricing agreed in writing before work starts</li><li>Direct access to the person doing the work</li><li>Monthly reporting on visibility, calls and enquiries</li></ul>
 </div></section>{cta()}
 """
 
 contact_body=f"""
-<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Contact</p><h1>Get your free website and Google visibility audit</h1><p class="lead">Tell us about your business. We will check your website, your Google profile and the competitors above you, then send a plain-English fix list.</p></div></section>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Contact</p><h1>Get your free website and Google visibility audit</h1><p class="lead">A few details is all we need. We will look at your website, your Google profile and whoever is ranking above you, then send back what we found.</p></div></section>
 <section class="section" id="audit"><div class="wrap split">
 <form class="contact-form reveal" id="audit-form" novalidate>
 <label>Your name<input name="name" required autocomplete="name" placeholder="Jane Smith"></label>
@@ -324,8 +321,8 @@ contact_body=f"""
 <div class="reveal d1"><h2>What happens next</h2>
 <div class="steps vertical">
 <div><span>1</span><h3>We audit</h3><p>Website, Google profile, competitors and visibility for your main services.</p></div>
-<div><span>2</span><h3>You get the fix list</h3><p>Plain English, in priority order, with honest pricing if you want us to do it.</p></div>
-<div><span>3</span><h3>You decide</h3><p>Use the list yourself, hire us, or do nothing. No pressure either way.</p></div>
+<div><span>2</span><h3>You get the fix list</h3><p>In order of impact, with a price next to anything you might want us to handle.</p></div>
+<div><span>3</span><h3>You decide</h3><p>Fix it yourself, ask us to do it, or file it away for later. All three are fine.</p></div>
 </div></div>
 </div></section>
 """

@@ -287,3 +287,10 @@ html{scroll-behavior:auto}
 .reveal{opacity:1;transform:none}
 .marquee{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
 }
+
+/* small layout helpers */
+.grid-gap-top{margin-top:44px}
+.btn-row{margin-top:34px}
+.center{text-align:center}
+.footer-mail{display:inline;padding:0}
+.work-visual.v-cta{background:linear-gradient(140deg,#e85a0c,#ff8a3d)}
