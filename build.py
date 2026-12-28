@@ -125,7 +125,7 @@ def work_card(tag,name,desc,url=None,visual="",vclass=""):
     return f'<article class="work-card reveal">{browser}{vis}<div class="work-body"><p class="tag">{esc(tag)}</p><h3>{esc(name)}</h3><p>{esc(desc)}</p>{link}</div></article>'
 
 HOME_FAQS=[
-("How much does local SEO cost?","Most local businesses start between $499 and $1,499 per month depending on competition and how much needs fixing. Your audit comes first, so you see exactly what you are paying for before you commit."),
+("How much does local SEO cost?","Most local businesses start between $399 and $999 per month depending on competition and how much needs fixing. Your audit comes first, so you see exactly what you are paying for before you commit."),
 ("How fast will I see results?","Google Business Profile and website fixes can show movement in weeks. Competitive rankings usually take a few months of steady work. Anyone promising page one in days is not being straight with you."),
 ("Do you guarantee rankings?","No, and you should be careful with anyone who does. Google decides rankings. We guarantee the work, the reporting and clear communication, and we show you the numbers every month."),
 ("I already have a website. Do I need a new one?","Not always. If your site is fast, mobile-friendly and built to convert, we keep it and fix what is broken. The free audit tells you honestly which route makes sense."),
@@ -255,11 +255,11 @@ pricing_body=f"""
 <button data-mode="oneoff" aria-pressed="false">One-off website</button>
 </div></div>
 <div class="price-grid">
-<article class="price-card reveal" data-type="monthly"><h3>Local Launch</h3><p class="price">from $499<span>/month</span></p><p>For single-location businesses getting their foundations right.</p><ul class="ticks"><li>Google Business Profile optimisation</li><li>Website technical fixes</li><li>Core service page improvements</li><li>Monthly report</li></ul><a class="btn btn-outline" href="/contact.html#audit">Start with free audit</a></article>
-<article class="price-card featured reveal d1" data-type="monthly"><p class="badge">Most popular</p><h3>Local Growth</h3><p class="price">from $999<span>/month</span></p><p>For businesses ready to compete for the map pack and page one.</p><ul class="ticks"><li>Everything in Local Launch</li><li>Service and location page build-out</li><li>Review and content system</li><li>Competitor tracking</li><li>Monthly strategy call</li></ul><a class="btn" href="/contact.html#audit">Start with free audit</a></article>
+<article class="price-card reveal" data-type="monthly"><h3>Local Launch</h3><p class="price">from $399<span>/month</span></p><p>For single-location businesses getting their foundations right.</p><ul class="ticks"><li>Google Business Profile optimisation</li><li>Website technical fixes</li><li>Core service page improvements</li><li>Monthly report</li></ul><a class="btn btn-outline" href="/contact.html#audit">Start with free audit</a></article>
+<article class="price-card featured reveal d1" data-type="monthly"><p class="badge">Most popular</p><h3>Local Growth</h3><p class="price">from $799<span>/month</span></p><p>For businesses ready to compete for the map pack and page one.</p><ul class="ticks"><li>Everything in Local Launch</li><li>Service and location page build-out</li><li>Review and content system</li><li>Competitor tracking</li><li>Monthly strategy call</li></ul><a class="btn" href="/contact.html#audit">Start with free audit</a></article>
 <article class="price-card reveal d2" data-type="oneoff"><h3>Website Project</h3><p class="price">from $1,499<span> one-off</span></p><p>A fast, mobile-first website built to convert, SEO-ready from day one.</p><ul class="ticks"><li>Design, copy structure and build</li><li>Quote and contact forms</li><li>Google profile alignment</li><li>Launch checks and training</li></ul><a class="btn btn-outline" href="/contact.html">Request a quote</a></article>
 </div>
-<p class="note reveal">Multi-location and competitive markets are quoted individually, typically from $1,499/month. Prices in USD; UK and AU clients quoted in local currency on request.</p>
+<p class="note reveal">Multi-location and competitive markets are quoted individually, typically from $1,299/month. Prices in USD; UK and AU clients quoted in local currency on request.</p>
 </div></section>
 {faq_html(PRICING_FAQS)}{cta("Not sure which package fits? The audit will tell you","The free audit shows what is broken, what competitors are doing, and the smallest sensible starting point. Then you decide with real information.")}
 """
@@ -330,7 +330,7 @@ contact_body=f"""
 PAGES=[
 ("index.html","Local SEO and Websites That Get Calls | RankQuantic","RankQuantic helps local businesses win Google Maps and search with local SEO, Google profile optimisation and websites built to convert. Free audit.","/",home_body,HOME_FAQS),
 ("services.html","Local SEO, Web Design and GBP Services | RankQuantic","Local SEO, Google Business Profile optimisation and conversion-focused websites for local businesses in the US, UK and Australia. Start with a free audit.","/services.html",services_body,SERVICES_FAQS),
-("pricing.html","Local SEO and Website Pricing | RankQuantic","Transparent starting prices: local SEO from $499/month, websites from $1,499. Exact quote after your free website and Google visibility audit.","/pricing.html",pricing_body,PRICING_FAQS),
+("pricing.html","Local SEO and Website Pricing | RankQuantic","Transparent starting prices: local SEO from $399/month, websites from $1,499. Exact quote after your free website and Google visibility audit.","/pricing.html",pricing_body,PRICING_FAQS),
 ("work.html","Portfolio: Live Websites We Built | RankQuantic","See live websites built and managed by RankQuantic across construction, education and local services. No invented case studies, just real work.","/work.html",work_body,None),
 ("about.html","About RankQuantic: Honest Local SEO Agency","RankQuantic is a small local SEO and web design agency. Free audit first, pricing in writing, no ranking guarantees and no invented numbers.","/about.html",about_body,None),
 ("contact.html","Free Website and Google Audit | RankQuantic","Request a free website and Google visibility audit. We check your site, Google profile and competitors, then send a plain-English fix list.","/contact.html",contact_body,None),

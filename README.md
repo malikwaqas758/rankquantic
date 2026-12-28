@@ -31,8 +31,10 @@ root plus `CNAME` (rankquantic.com) and `.nojekyll`. Source lives on
 
 ## Still to sort out
 
-- Pricing on the site is starting-from only ($499/mo, $999/mo, website
-  from $1,499) and still needs John's final sign-off.
+- Pricing on the site is starting-from only ($399/mo Local Launch, $799/mo
+  Local Growth, website from $1,499), set 29 Dec 2026 against market
+  rates (US local SEO commonly $500-1,000/mo, managed from $499;
+  freelancer websites $2,000+) to win first clients without looking cheap.
 - Contact form opens the visitor's email app addressed to
   hello@rankquantic.com. Replace with a proper form-to-email route once
   the mailbox is live.
