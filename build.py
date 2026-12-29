@@ -36,7 +36,7 @@ MEGA_PORTFOLIO="""
 </div></div>
 <div><h4>Education and local</h4><div class="mega-list">
 <a href="/work/the-quran-education">The Quran Education<small>Course pages, enrolment funnel, LMS</small></a>
-<a href="/work/kinghall">Kinghall<small>Local retail site, Singapore</small></a>
+<a href="/work/kinghall">Kinghall<small>Interior design and renovation, Singapore</small></a>
 <a href="/work/packworksco">PackWorksCo<small>Packaging enquiry website</small></a>
 <a href="/work/skintastic">Skintastic<small>Clinic content system</small></a>
 </div></div>
@@ -123,9 +123,12 @@ def cta(href="/services/free-audit",title="Find out exactly why competitors are 
     return f'<section class="cta-band"><div class="wrap cta-inner"><div class="reveal"><h2>{title}</h2><p>{text}</p></div><a class="btn btn-light reveal" href="{href}">Claim my free audit</a></div></section>'
 
 PROJECT_SLUGS={"F&K Estimatings":"fandk-estimatings","Estimacraft":"estimacraft","BuildMetricUSA":"buildmetricusa","ConstructQuant":"constructquant","The Quran Education":"the-quran-education","Kinghall":"kinghall","PackWorksCo":"packworksco","Skintastic":"skintastic"}
+IMAGE_SLUGS=dict(PROJECT_SLUGS,**{"Quran Nest":"quran-nest"})
 def work_card(tag,name,desc,url=None,visual="",vclass=""):
     browser=f'<div class="work-browser"><i></i><i></i><i></i><span>{esc(url.replace("https://","")) if url else "live website"}</span></div>'
-    vis=f'<div class="work-visual {vclass}">{esc(visual or name)}</div>'
+    islug=IMAGE_SLUGS.get(name)
+    vis=(f'<img class="work-shot" src="/images/work-{islug}.jpg" alt="Screenshot of the {esc(name)} website homepage" width="1000" height="750" loading="lazy">'
+         if islug else f'<div class="work-visual {vclass}">{esc(visual or name)}</div>')
     link=f'<a href="{url}" rel="noopener">Visit {esc(url.replace("https://",""))} &#8594;</a>' if url else ""
     slug=PROJECT_SLUGS.get(name)
     detail=f'<a href="/work/{slug}">View project details &#8594;</a>' if slug else ""
@@ -150,6 +153,7 @@ home_body=f"""
 <p class="lead">Search for your own service in your own town. Three businesses show up on the map before anything else, and they split most of the calls between them. Our job is to get you into that group, and make sure your website does not waste the click when it comes.</p>
 <div class="hero-actions"><a class="btn" href="/services/free-audit">Get my free audit</a><a class="btn btn-ghost" href="/work">See our work</a></div>
 <ul class="hero-points"><li>Free audit, no obligation</li><li>Pricing agreed before work</li><li>Monthly report you can actually read</li></ul>
+<figure class="hero-photo reveal in"><img src="/images/hero.jpg" alt="Small business owner serving a customer at the counter of a local shop" width="1200" height="800" loading="eager" fetchpriority="high"><figcaption>Real local businesses live on being found first and contacted easily.</figcaption></figure>
 </div>
 <div class="glass-card reveal in">
 <p class="card-title">Where you need to be: the Google map pack</p>
@@ -195,9 +199,9 @@ home_body=f"""
 <p class="eyebrow reveal">What we do</p><h2 class="reveal">Three services. That is the whole list.</h2>
 <p class="section-lead reveal">We do not sell bundles padded out with things you do not need. The audit shows where your problem actually is, and we start with that one.</p>
 <div class="grid3">
-<article class="service-card reveal"><span class="num">01</span><h3>Local SEO</h3><p>Pages for each service and each town you cover, written around the searches that end in a phone call. Plus the unglamorous fixes - indexing, speed, broken links - that quietly hold sites back.</p><a href="/services/local-seo">Local SEO details &#8594;</a></article>
-<article class="service-card reveal d1"><span class="num">02</span><h3>Google Business Profile</h3><p>Right categories, services filled in properly, real photos, and a steady way of asking happy customers for reviews. Small things, but together they decide who shows on the map.</p><a href="/services/google-business-profile">Profile optimisation &#8594;</a></article>
-<article class="service-card reveal d2"><span class="num">03</span><h3>Websites that convert</h3><p>A site that loads fast, says what you do and what it costs, and puts the call button where a thumb can reach it. Pretty is fine. Usable pays better.</p><a href="/services/website-design">Website design &#8594;</a></article>
+<article class="service-card reveal"><img class="card-img" src="/images/local-seo.jpg" alt="Open sign in the window of a local shop" width="1200" height="800" loading="lazy"><span class="num">01</span><h3>Local SEO</h3><p>Pages for each service and each town you cover, written around the searches that end in a phone call. Plus the unglamorous fixes - indexing, speed, broken links - that quietly hold sites back.</p><a href="/services/local-seo">Local SEO details &#8594;</a></article>
+<article class="service-card reveal d1"><img class="card-img" src="/images/google-business-profile.jpg" alt="Inside a local retail shop with products on display" width="1200" height="800" loading="lazy"><span class="num">02</span><h3>Google Business Profile</h3><p>Right categories, services filled in properly, real photos, and a steady way of asking happy customers for reviews. Small things, but together they decide who shows on the map.</p><a href="/services/google-business-profile">Profile optimisation &#8594;</a></article>
+<article class="service-card reveal d2"><img class="card-img" src="/images/website-design.jpg" alt="Website design workspace with code and layout on screen" width="1200" height="800" loading="lazy"><span class="num">03</span><h3>Websites that convert</h3><p>A site that loads fast, says what you do and what it costs, and puts the call button where a thumb can reach it. Pretty is fine. Usable pays better.</p><a href="/services/website-design">Website design &#8594;</a></article>
 </div></div></section>
 
 <section class="section alt"><div class="wrap">
@@ -216,7 +220,7 @@ home_body=f"""
 {work_card("Construction services - US","F&K Estimatings","Design, development, SEO structure and a quote funnel across hundreds of trade and location pages, with a CRM for enquiries.","https://fandkestimatings.us","F&K Estimatings")}
 {work_card("Construction services - US","Estimacraft","Brand website with service, state and city pages, quote forms on every page and a daily content system.","https://estimacraft.com","Estimacraft","v2")}
 {work_card("Online education","The Quran Education","Course and location pages, enrolment funnel and learning platform for students in multiple countries.","https://thequraneducation.com","The Quran Education","v3")}
-{work_card("Local retail - Singapore","Kinghall","Local business website with product and promotion pages, built for neighbourhood search visibility.","https://kinghall.com","Kinghall","v4")}
+{work_card("Interior design and renovation - Singapore","Kinghall","Interior design and renovation website with services, projects and consultation booking, built for Singapore search visibility.","https://kinghalldesign.com","Kinghall","v4")}
 </div>
 <p class="reveal btn-row"><a class="btn btn-outline" href="/work">View full portfolio</a></p>
 </div></section>
@@ -230,7 +234,7 @@ home_body=f"""
 <ul><li><a href="https://fandkestimatings.us" rel="noopener">fandkestimatings.us <span>&#8599;</span></a></li>
 <li><a href="https://estimacraft.com" rel="noopener">estimacraft.com <span>&#8599;</span></a></li>
 <li><a href="https://thequraneducation.com" rel="noopener">thequraneducation.com <span>&#8599;</span></a></li>
-<li><a href="https://kinghall.com" rel="noopener">kinghall.com <span>&#8599;</span></a></li></ul>
+<li><a href="https://kinghalldesign.com" rel="noopener">kinghalldesign.com <span>&#8599;</span></a></li></ul>
 <a href="/work">See the full portfolio &#8594;</a></div>
 </div></section>
 {faq_html(HOME_FAQS)}
@@ -242,13 +246,13 @@ SERVICES_FAQS=[("Can I start with just one service?","Yes. Many clients start wi
 ("Will I own my website?","Yes. Your domain, your website, your Google profile. If you ever leave, everything stays with you.")]
 services_body=f"""
 <section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Services</p><h1>Everything a local business needs to get found and get called</h1><p class="lead">Most clients start with one of these, not all three. The audit tells us which one is costing you work right now.</p><a class="btn" href="/services/free-audit">Get my free audit</a></div></section>
-<section class="section" id="local-seo"><div class="wrap split"><div class="reveal"><p class="eyebrow">Local SEO</p><h2>Show up when nearby customers search</h2><p>Think about how you find a plumber or a dentist. You look at the first few results, check the reviews, and call one. Local SEO is about being in that shortlist for the jobs worth having.</p></div>
+<section class="section" id="local-seo"><div class="wrap split"><div class="reveal"><p class="eyebrow">Local SEO</p><h2>Show up when nearby customers search</h2><p>Think about how you find a plumber or a dentist. You look at the first few results, check the reviews, and call one. Local SEO is about being in that shortlist for the jobs worth having.</p><figure class="section-photo"><img src="/images/local-seo.jpg" alt="Open sign in the window of a local shop" width="1200" height="800" loading="lazy"></figure></div>
 <ul class="ticks card-list reveal d1"><li>Keyword and competitor research for your area</li><li>Service and location pages that match buying intent</li><li>Technical fixes: speed, structure, indexing</li><li>Internal linking and content that answers real questions</li><li>Monthly visibility and enquiry reporting</li></ul></div><p class="reveal btn-row"><a class="btn btn-outline" href="/services/local-seo">Local SEO in detail</a></p></section>
-<section class="section alt" id="gbp"><div class="wrap split"><div class="reveal"><p class="eyebrow">Google Business Profile</p><h2>Win the map pack, where the calls are</h2><p>For a lot of trades and clinics, the Google profile brings in more calls than the website does. It is also the part most businesses set up once and never touch again.</p></div>
+<section class="section alt" id="gbp"><div class="wrap split"><div class="reveal"><p class="eyebrow">Google Business Profile</p><h2>Win the map pack, where the calls are</h2><p>For a lot of trades and clinics, the Google profile brings in more calls than the website does. It is also the part most businesses set up once and never touch again.</p><figure class="section-photo"><img src="/images/google-business-profile.jpg" alt="Inside a local retail shop with products on display" width="1200" height="800" loading="lazy"></figure></div>
 <ul class="ticks card-list reveal d1"><li>Correct categories, services and service areas</li><li>Photos, posts and Q&amp;A that build trust</li><li>Review generation process that stays within Google rules</li><li>Spam and duplicate listing cleanup guidance</li></ul></div><p class="reveal btn-row"><a class="btn btn-outline" href="/services/google-business-profile">Google Business Profile in detail</a></p></section>
-<section class="section" id="web-design"><div class="wrap split"><div class="reveal"><p class="eyebrow">Website design and development</p><h2>A website that turns visitors into enquiries</h2><p>Your website has about five seconds to convince someone they have found the right business. We build pages that use those seconds well: service, area, price guidance, proof, call button.</p></div>
+<section class="section" id="web-design"><div class="wrap split"><div class="reveal"><p class="eyebrow">Website design and development</p><h2>A website that turns visitors into enquiries</h2><p>Your website has about five seconds to convince someone they have found the right business. We build pages that use those seconds well: service, area, price guidance, proof, call button.</p><figure class="section-photo"><img src="/images/website-design.jpg" alt="Website design workspace with code and layout on screen" width="1200" height="800" loading="lazy"></figure></div>
 <ul class="ticks card-list reveal d1"><li>Mobile-first, fast-loading design</li><li>Service pages written to convert</li><li>Click-to-call, quote forms and booking links</li><li>SEO foundations built in from day one</li><li>You own the domain and the site</li></ul></div><p class="reveal btn-row"><a class="btn btn-outline" href="/services/website-design">Website design in detail</a></p></section>
-<section class="section alt"><div class="wrap split"><div class="reveal"><p class="eyebrow">Free audit</p><h2>Start with the free audit</h2><p>Not sure which service you need? The free audit checks your website, your Google profile and the competitors above you, then gives you a prioritised fix list. No obligation, and the findings are yours either way.</p></div>
+<section class="section alt"><div class="wrap split"><div class="reveal"><p class="eyebrow">Free audit</p><h2>Start with the free audit</h2><p>Not sure which service you need? The free audit checks your website, your Google profile and the competitors above you, then gives you a prioritised fix list. No obligation, and the findings are yours either way.</p><figure class="section-photo"><img src="/images/free-audit.jpg" alt="Laptop showing website analytics and visibility charts" width="1200" height="800" loading="lazy"></figure></div>
 <ul class="ticks card-list reveal d1"><li>Website speed and mobile check</li><li>Google Business Profile review</li><li>Competitor gap analysis</li><li>Prioritised fix-first list</li></ul></div><p class="reveal btn-row"><a class="btn" href="/services/free-audit">What the free audit includes</a></p></section>
 {faq_html(SERVICES_FAQS)}{cta()}
 """
@@ -259,6 +263,7 @@ PRICING_FAQS=[("Are these fixed prices?","They are starting points. Your exact q
 pricing_body=f"""
 <section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Pricing</p><h1>Clear starting prices. Exact quote after your free audit.</h1><p class="lead">Nobody likes getting on a call just to find out a price. So here are the starting points. Your market decides the final number, and we agree it in writing before anything starts.</p></div></section>
 <section class="section"><div class="wrap">
+<figure class="wide-photo reveal"><img src="/images/pricing.jpg" alt="Business owner and client shaking hands over a laptop in an office" width="1200" height="800" loading="lazy"></figure>
 <div class="reveal center"><div class="price-toggle" role="group" aria-label="Pricing type">
 <button class="active" data-mode="all" aria-pressed="true">All</button>
 <button data-mode="monthly" aria-pressed="false">Monthly SEO</button>
@@ -281,19 +286,19 @@ work_body=f"""
 <div class="grid2 grid-gap-top">
 {work_card("Design - Development - SEO - CRM","F&K Estimatings","A large US estimating services website: trade and location page structure, pricing and samples pages, quote funnel on every service, and a CRM to handle enquiries. Ongoing SEO, content and design work.","https://fandkestimatings.us","F&K Estimatings")}
 {work_card("Design - Development - SEO - Content","Estimacraft","A construction estimating brand built from launch: service, state and Texas city pages, quote forms throughout, pricing pages and a daily social and content system.","https://estimacraft.com","Estimacraft","v2")}
-{work_card("Design - Development - SEO","BuildMetricUSA","Estimating services website with service and location structure, quote forms and ongoing search visibility work.",None,"BuildMetricUSA","v3")}
-{work_card("Design - Development - SEO","ConstructQuant","Quantity takeoff brand website with service tables, FAQs and a conversion-focused layout.",None,"ConstructQuant","v4")}
+{work_card("Design - Development - SEO","BuildMetricUSA","Estimating services website with service and location structure, quote forms and ongoing search visibility work.","https://buildmetricusa.com","BuildMetricUSA","v3")}
+{work_card("Design - Development - SEO","ConstructQuant","Quantity takeoff brand website with service tables, FAQs and a conversion-focused layout.","https://constructquant.com","ConstructQuant","v4")}
 </div></div></section>
 <section class="section alt" id="education"><div class="wrap">
 <p class="eyebrow reveal">Education</p><h2 class="reveal">Course pages and enrolment funnels</h2>
 <div class="grid2 grid-gap-top">
 {work_card("Design - Development - SEO - LMS","The Quran Education","Online education provider serving multiple countries: course and location pages, enrolment funnel and a learning platform for students and teachers.","https://thequraneducation.com","The Quran Education","v3")}
-{work_card("Design - Development - SEO","Quran Nest","Online classes website with course pricing, free trial funnel and search pages for parents looking for teachers.",None,"Quran Nest","v2")}
+{work_card("Design - Development - SEO","Quran Nest","Online classes website with course pricing, free trial funnel and search pages for parents looking for teachers.","https://thequrannest.com","Quran Nest","v2")}
 </div></div></section>
 <section class="section" id="local"><div class="wrap">
 <p class="eyebrow reveal">Local businesses and e-commerce</p><h2 class="reveal">Websites for neighbourhood customers</h2>
 <div class="grid2 grid-gap-top">
-{work_card("Design - Development - SEO","Kinghall","Singapore local retail website: product and promotion pages, seasonal campaigns and neighbourhood search visibility work.","https://kinghall.com","Kinghall","v4")}
+{work_card("Design - Development - SEO","Kinghall","Singapore interior design and renovation website: services, projects, seasonal promotions and local search visibility work.","https://kinghalldesign.com","Kinghall","v4")}
 {work_card("Design - Development - Forms","PackWorksCo","Custom packaging website with product pages and direct enquiry forms wired to the business inbox.","https://packworksco.com","PackWorksCo")}
 {work_card("Content - SEO","Skintastic","Aesthetic clinic content system: a daily blog programme written around the searches local patients actually make.","https://skintastic.com.pk","Skintastic","v2")}
 <article class="work-card reveal"><div class="work-browser"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="work-visual v-cta">Next project: yours</div><div class="work-body"><p class="tag">Your business here</p><h3>Start with the free audit</h3><p>We will show you exactly what your website and Google presence need, then build it with you.</p><a href="/services/free-audit">Claim my free audit &#8594;</a></div></article>
@@ -306,6 +311,7 @@ work_body=f"""
 about_body=f"""
 <section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">About</p><h1>A small agency that answers straight</h1><p class="lead">RankQuantic exists for one reason: local businesses lose customers every day to competitors who are simply easier to find on Google. We fix that.</p></div></section>
 <section class="section"><div class="wrap narrow prose">
+<figure class="wide-photo reveal"><img src="/images/about.jpg" alt="People working together at laptops around a table in a workspace" width="1200" height="800" loading="lazy"></figure>
 <h2 class="reveal">How we work</h2>
 <p class="reveal">Most of our week is spent inside Search Console, Google Business Profiles and half-finished websites. The portfolio runs from estimating firms with hundreds of pages to a single-location clinic, and the lesson repeats itself: the businesses that get calls are not always the best at the job. They are the easiest to find, and the easiest to contact once found.</p>
 <h2 class="reveal">What we will not do</h2>
@@ -332,7 +338,7 @@ contact_body=f"""
 <button class="btn" type="submit">Send my free audit request</button>
 <p class="micro" id="form-note">Prefer to talk? Call or WhatsApp <a href="tel:+12066385917">+1 (206) 638-5917</a>, or email <a href="mailto:info@rankquantic.com">info@rankquantic.com</a>. We reply within one business day.</p>
 </form>
-<div class="reveal d1"><h2>What happens next</h2>
+<div class="reveal d1"><figure class="section-photo"><img src="/images/contact.jpg" alt="Shop owner helping a customer at a local business counter" width="1200" height="800" loading="lazy"></figure><h2>What happens next</h2>
 <div class="steps vertical">
 <div><span>1</span><h3>We audit</h3><p>Website, Google profile, competitors and visibility for your main services.</p></div>
 <div><span>2</span><h3>You get the fix list</h3><p>In order of impact, with a price next to anything you might want us to handle.</p></div>
@@ -345,13 +351,14 @@ contact_body=f"""
 def crumb(parent_label,parent_href,label):
     return f'<p class="crumb"><a href="/">Home</a> / <a href="{parent_href}">{parent_label}</a> / <span>{label}</span></p>'
 
-def service_body(eyebrow,h1,lead,who,problems,included,process,reporting,price_note,faqs,related):
+def service_body(eyebrow,h1,lead,who,problems,included,process,reporting,price_note,faqs,related,image=None,image_alt=""):
     prob="".join(f'<article class="pain reveal"><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for t,d in problems)
     inc="".join(f"<li>{esc(i)}</li>" for i in included)
     steps="".join(f'<div class="reveal"><span>{n}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for n,(t,d) in enumerate(process,1))
     rel="".join(f'<article class="service-card reveal"><h3>{esc(t)}</h3><p>{esc(d)}</p><a href="{h}">{esc(t)} details &#8594;</a></article>' for t,d,h in related)
     return f"""
 <section class="page-hero"><div class="wrap narrow">{crumb("Services","/services",eyebrow)}<p class="eyebrow light">{esc(eyebrow)}</p><h1>{esc(h1)}</h1><p class="lead">{esc(lead)}</p><div class="hero-actions"><a class="btn" href="/contact">Get my free audit</a><a class="btn btn-ghost" href="/pricing">See pricing</a></div></div></section>
+<section class="section"><div class="wrap"><figure class="wide-photo reveal"><img src="/images/{image}.jpg" alt="{esc(image_alt)}" width="1200" height="800" loading="lazy"></figure></div></section>
 <section class="section"><div class="wrap split"><div class="reveal"><p class="eyebrow">Who this is for</p><h2>Built for businesses that live on local calls</h2><p>{esc(who)}</p></div>
 <div class="proof-card reveal d1"><h3>What you get every month</h3><p>{esc(reporting)}</p><p><a href="/pricing">Pricing starts on the pricing page &#8594;</a></p><p>{esc(price_note)}</p></div></div></section>
 <section class="section alt"><div class="wrap"><p class="eyebrow reveal">The problems</p><h2 class="reveal">What this fixes</h2><div class="grid3">{prob}</div></div></section>
@@ -396,7 +403,8 @@ local_seo_body=service_body(
 LOCAL_SEO_FAQS,
 [("Google Business Profile","The map listing that brings most local calls, set up and managed properly.","/services/google-business-profile"),
 ("Website Design","A fast, clear website so the visibility you earn turns into enquiries.","/services/website-design"),
-("Free Audit","See exactly where you stand before spending anything.","/services/free-audit")])
+("Free Audit","See exactly where you stand before spending anything.","/services/free-audit")],
+image="local-seo",image_alt="Open sign in the window of a local shop")
 
 GBP_FAQS=[
 ("I already have a Google profile. Why optimise it?","Most profiles are set up once and never touched: wrong primary category, missing services, old photos, no posts. Those details decide who shows in the map pack, so small fixes often move calls quickly."),
@@ -432,7 +440,8 @@ gbp_body=service_body(
 GBP_FAQS,
 [("Local SEO","Service and location pages that match what nearby customers search.","/services/local-seo"),
 ("Website Design","Send profile visitors to a website that turns them into enquiries.","/services/website-design"),
-("Free Audit","See how your profile compares with the top three today.","/services/free-audit")])
+("Free Audit","See how your profile compares with the top three today.","/services/free-audit")],
+image="google-business-profile",image_alt="Inside a local retail shop with products on display")
 
 WEB_FAQS=[
 ("How much does a website cost?","Website projects start from $1,499 one-off, depending on pages and features. The exact price is agreed in writing after the free audit, with milestones, so there are no surprise invoices."),
@@ -469,7 +478,8 @@ web_body=service_body(
 WEB_FAQS,
 [("Local SEO","Grow visibility for the new site, service by service and town by town.","/services/local-seo"),
 ("Google Business Profile","Match your map listing to the new website so both pull together.","/services/google-business-profile"),
-("Free Audit","Find out whether you need a rebuild or just fixes.","/services/free-audit")])
+("Free Audit","Find out whether you need a rebuild or just fixes.","/services/free-audit")],
+image="website-design",image_alt="Website design workspace with code and layout on screen")
 
 AUDIT_FAQS=[
 ("Is the audit really free?","Yes. No card, no obligation. We do it because it shows both of us whether we can actually help before anyone commits to anything."),
@@ -479,6 +489,7 @@ AUDIT_FAQS=[
 ("What if I have no website?","Then the audit focuses on your Google profile, your competitors and what a first website should include to start winning calls.")]
 audit_body=f"""
 <section class="page-hero"><div class="wrap narrow">{crumb("Services","/services","Free Audit")}<p class="eyebrow light">Free Audit</p><h1>The free website and Google visibility audit, explained</h1><p class="lead">Before any pitch, we look at your website, your Google Business Profile and the competitors ranking above you, then send you a prioritised list of what to fix first. Free, no obligation, findings yours to keep.</p><div class="hero-actions"><a class="btn" href="/contact">Claim my free audit</a><a class="btn btn-ghost" href="/pricing">See pricing</a></div></div></section>
+<section class="section"><div class="wrap"><figure class="wide-photo reveal"><img src="/images/free-audit.jpg" alt="Laptop showing website analytics and visibility charts" width="1200" height="800" loading="lazy"></figure></div></section>
 <section class="section"><div class="wrap"><p class="eyebrow reveal">What we check</p><h2 class="reveal">Exactly what gets checked</h2><div class="grid3">
 <article class="pain reveal"><h3>Your Google map position</h3><p>Where you appear for each main service in your town, and who the top three are.</p></article>
 <article class="pain reveal"><h3>Your Google Business Profile</h3><p>Categories, services, photos, reviews, posts and completeness against competitors.</p></article>
@@ -525,10 +536,10 @@ PROJECTS=[
  "We built and manage the website and enrolment funnel: course and location pages, pricing and packages pages, a free trial funnel, and a learning platform for students and teachers.",
  ["Course and location page structure","Enrolment and free trial funnel","Learning management platform for students and teachers","Pricing and packages pages","Ongoing SEO for course and location searches"],
  [("Local SEO","/services/local-seo"),("Website Design","/services/website-design")]),
-("kinghall","Kinghall","Local retail - Singapore","https://kinghall.com",
- "Kinghall is a local retail business in Singapore. Its customers are neighbourhood shoppers, so the website focuses on products, promotions and being found in local search.",
- "We designed and developed the website and support its local visibility: product and promotion pages, seasonal campaigns, and neighbourhood search optimisation.",
- ["Local retail website design and development","Product and promotion pages","Seasonal campaign pages","Neighbourhood search visibility work","Mobile-first layout for local shoppers"],
+("kinghall","Kinghall","Interior design and renovation - Singapore","https://kinghalldesign.com",
+ "King Hall Design is an interior design and renovation company in Singapore. Homeowners research renovation packages and past projects on Google before booking a consultation, so the website focuses on services, projects, promotions and being found in local search.",
+ "We designed and developed the website and support its local visibility: service and project pages, seasonal promotion campaigns, and Singapore search optimisation.",
+ ["Interior design and renovation website design and development","Service, project and renovation package pages","Seasonal promotion campaign pages","Singapore local search visibility work","Mobile-first layout with consultation booking"],
  [("Google Business Profile","/services/google-business-profile"),("Local SEO","/services/local-seo")]),
 ("packworksco","PackWorksCo","Custom packaging","https://packworksco.com",
  "PackWorksCo sells custom packaging to businesses. Buyers compare box types and finishes, then send an enquiry with sizes and quantities, so the website is built around product pages and a direct enquiry route.",
@@ -549,6 +560,7 @@ def project_body(slug,name,tag,url,about,built,features,services):
     visit=f'<a class="btn btn-ghost" href="{url}" rel="noopener">Visit {esc(url.replace("https://",""))}</a>' if url else ""
     return f"""
 <section class="page-hero"><div class="wrap narrow">{crumb("Portfolio","/work",name)}<p class="eyebrow light">{esc(tag)}</p><h1>{esc(name)}</h1><p class="lead">{esc(about)}</p><div class="hero-actions"><a class="btn" href="/contact">Get my free audit</a>{visit}</div></div></section>
+<section class="section"><div class="wrap"><figure class="project-shot reveal"><div class="work-browser"><i></i><i></i><i></i><span>{esc(url.replace("https://",""))}</span></div><img src="/images/work-{slug}.jpg" alt="Screenshot of the {esc(name)} website homepage" width="1000" height="750" loading="lazy"><figcaption>The live {esc(name)} homepage at {esc(url.replace("https://",""))}.</figcaption></figure></div></section>
 <section class="section"><div class="wrap split"><div class="reveal"><p class="eyebrow">What we built and manage</p><h2>The work, in detail</h2><p>{esc(built)}</p><p>Like every project here, this one is live. Open it, check how it loads on your phone, and see how easy it is to contact the business. That is the standard we build to.</p></div>
 <ul class="ticks card-list reveal d1">{feats}</ul></div></section>
 <section class="section alt"><div class="wrap"><p class="eyebrow reveal">Services used</p><h2 class="reveal">Want the same for your business?</h2><div class="grid3">{serv}
@@ -582,6 +594,11 @@ for fname,title,meta,path,body,faqs in PAGES:
     with open(dest,"w") as fh: fh.write(layout(title,meta,path,body,faqs))
 for asset in ("styles.css","main.js"):
     shutil.copyfile(os.path.join(ROOT,asset),os.path.join(OUT,asset))
+img_src=os.path.join(ROOT,"images"); img_dst=os.path.join(OUT,"images")
+os.makedirs(img_dst,exist_ok=True)
+for fn in sorted(os.listdir(img_src)):
+    if fn.lower().endswith((".jpg",".jpeg",".png",".webp",".svg")):
+        shutil.copyfile(os.path.join(img_src,fn),os.path.join(img_dst,fn))
 urls="\n".join(f"  <url><loc>{BASE}{p}</loc></url>" for _,_,_,p,_,_ in PAGES)
 open(os.path.join(OUT,"sitemap.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
