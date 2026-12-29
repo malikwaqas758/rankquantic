@@ -11,36 +11,36 @@ def esc(s): return html.escape(s,quote=True)
 MEGA_SERVICES="""
 <div class="mega" role="menu" aria-label="Services menu"><div class="mega-grid">
 <div><h4>Grow on Google</h4>
-<a class="mega-link" href="/services.html#local-seo"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><strong>Local SEO</strong><span>Service and location pages that match what nearby customers search.</span></span></a>
-<a class="mega-link" href="/services.html#gbp"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><strong>Google Business Profile</strong><span>The map results are where most local calls start.</span></span></a>
-<a class="mega-link" href="/services.html#web-design"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></span><span><strong>Website Design</strong><span>Quick to load on a phone, clear about prices and services, easy to call from.</span></span></a>
+<a class="mega-link" href="/services#local-seo"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><strong>Local SEO</strong><span>Service and location pages that match what nearby customers search.</span></span></a>
+<a class="mega-link" href="/services#gbp"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><strong>Google Business Profile</strong><span>The map results are where most local calls start.</span></span></a>
+<a class="mega-link" href="/services#web-design"><span class="mega-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></span><span><strong>Website Design</strong><span>Quick to load on a phone, clear about prices and services, easy to call from.</span></span></a>
 </div>
 <div><h4>Start here</h4><div class="mega-list">
-<a href="/contact.html#audit">Free visibility audit<small>Website, Google profile and competitor check</small></a>
-<a href="/pricing.html">Pricing<small>Clear starting prices, exact quote after audit</small></a>
-<a href="/work.html">Portfolio<small>Live websites we designed and built</small></a>
-<a href="/about.html">Why RankQuantic<small>Who we are and how we work</small></a>
+<a href="/contact#audit">Free visibility audit<small>Website, Google profile and competitor check</small></a>
+<a href="/pricing">Pricing<small>Clear starting prices, exact quote after audit</small></a>
+<a href="/work">Portfolio<small>Live websites we designed and built</small></a>
+<a href="/about">Why RankQuantic<small>Who we are and how we work</small></a>
 </div></div>
 <div class="mega-feature"><h4>Not sure where you stand?</h4>
 <p>Get the free audit first. We show exactly why competitors are getting your calls, and what to fix first.</p>
-<a href="/contact.html#audit">Claim my free audit &#8594;</a></div>
+<a href="/contact#audit">Claim my free audit &#8594;</a></div>
 </div></div>"""
 
 MEGA_PORTFOLIO="""
 <div class="mega" role="menu" aria-label="Portfolio menu"><div class="mega-grid">
 <div><h4>Construction and estimating</h4><div class="mega-list">
-<a href="/work.html#estimating">F&amp;K Estimatings<small>Design, SEO structure, quote funnel, CRM</small></a>
-<a href="/work.html#estimating">Estimacraft<small>Brand site, state and city pages, content system</small></a>
-<a href="/work.html#estimating">BuildMetricUSA and ConstructQuant<small>Service websites with quote funnels</small></a>
+<a href="/work#estimating">F&amp;K Estimatings<small>Design, SEO structure, quote funnel, CRM</small></a>
+<a href="/work#estimating">Estimacraft<small>Brand site, state and city pages, content system</small></a>
+<a href="/work#estimating">BuildMetricUSA and ConstructQuant<small>Service websites with quote funnels</small></a>
 </div></div>
 <div><h4>Education and local</h4><div class="mega-list">
-<a href="/work.html#education">The Quran Education<small>Course pages, enrolment funnel, LMS</small></a>
-<a href="/work.html#local">Kinghall<small>Local retail site, Singapore</small></a>
-<a href="/work.html#local">PackWorksCo and Skintastic<small>Packaging enquiries and clinic content</small></a>
+<a href="/work#education">The Quran Education<small>Course pages, enrolment funnel, LMS</small></a>
+<a href="/work#local">Kinghall<small>Local retail site, Singapore</small></a>
+<a href="/work#local">PackWorksCo and Skintastic<small>Packaging enquiries and clinic content</small></a>
 </div></div>
 <div class="mega-feature"><h4>Judge the work yourself</h4>
 <p>Everything listed here is live. Open any of them and look around.</p>
-<a href="/work.html">View full portfolio &#8594;</a></div>
+<a href="/work">View full portfolio &#8594;</a></div>
 </div></div>"""
 
 DRAWER="""
@@ -51,23 +51,23 @@ DRAWER="""
 <nav class="drawer-nav">
 <button class="drawer-toggle" aria-expanded="false" aria-controls="sub-services">Services <span class="chev">&#9662;</span></button>
 <div class="drawer-sub" id="sub-services">
-<a href="/services.html#local-seo">Local SEO<small>Show up when nearby customers search</small></a>
-<a href="/services.html#gbp">Google Business Profile<small>Win the map pack</small></a>
-<a href="/services.html#web-design">Website Design<small>Websites that turn visitors into enquiries</small></a>
-<a href="/contact.html#audit">Free visibility audit<small>Start here, no obligation</small></a>
+<a href="/services#local-seo">Local SEO<small>Show up when nearby customers search</small></a>
+<a href="/services#gbp">Google Business Profile<small>Win the map pack</small></a>
+<a href="/services#web-design">Website Design<small>Websites that turn visitors into enquiries</small></a>
+<a href="/contact#audit">Free visibility audit<small>Start here, no obligation</small></a>
 </div>
-<a href="/pricing.html">Pricing</a>
+<a href="/pricing">Pricing</a>
 <button class="drawer-toggle" aria-expanded="false" aria-controls="sub-portfolio">Portfolio <span class="chev">&#9662;</span></button>
 <div class="drawer-sub" id="sub-portfolio">
-<a href="/work.html">All work<small>Live websites we built and manage</small></a>
-<a href="/work.html#estimating">Construction and estimating</a>
-<a href="/work.html#education">Education</a>
-<a href="/work.html#local">Local businesses</a>
+<a href="/work">All work<small>Live websites we built and manage</small></a>
+<a href="/work#estimating">Construction and estimating</a>
+<a href="/work#education">Education</a>
+<a href="/work#local">Local businesses</a>
 </div>
-<a href="/about.html">About</a>
-<a href="/contact.html">Contact</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
 </nav>
-<div class="drawer-foot"><a class="btn" href="/contact.html#audit">Get my free audit</a>
+<div class="drawer-foot"><a class="btn" href="/contact#audit">Get my free audit</a>
 <p>Call or WhatsApp <a href="tel:+12066385917">+1 (206) 638-5917</a><br>or email <a href="mailto:info@rankquantic.com">info@rankquantic.com</a></p></div>
 </aside>"""
 
@@ -85,16 +85,16 @@ def layout(title,meta,path,body,faqs=None):
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">{json.dumps(schemas)}</script></head>
 <body>
-<div class="topbar">Free website and Google visibility audit for local businesses - <a href="/contact.html#audit">claim yours</a></div>
+<div class="topbar">Free website and Google visibility audit for local businesses - <a href="/contact#audit">claim yours</a></div>
 <header class="site-header"><div class="wrap nav-wrap">
 <a class="logo" href="/" aria-label="RankQuantic home"><span class="logo-mark">RQ</span><span class="logo-text">Rank<em>Quantic</em></span></a>
 <nav class="main-nav" aria-label="Main">
 <div class="nav-item has-mega" data-mega="services"><button class="nav-link" aria-expanded="false" aria-haspopup="true">Services <span class="chev">&#9662;</span></button>{MEGA_SERVICES}</div>
-<div class="nav-item"><a class="nav-link" href="/pricing.html">Pricing</a></div>
+<div class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></div>
 <div class="nav-item has-mega" data-mega="portfolio"><button class="nav-link" aria-expanded="false" aria-haspopup="true">Portfolio <span class="chev">&#9662;</span></button>{MEGA_PORTFOLIO}</div>
-<div class="nav-item"><a class="nav-link" href="/about.html">About</a></div>
-<div class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></div>
-<a class="btn btn-small header-cta" href="/contact.html#audit">Free Audit</a>
+<div class="nav-item"><a class="nav-link" href="/about">About</a></div>
+<div class="nav-item"><a class="nav-link" href="/contact">Contact</a></div>
+<a class="btn btn-small header-cta" href="/contact#audit">Free Audit</a>
 </nav>
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
 </div></header>
@@ -104,11 +104,11 @@ def layout(title,meta,path,body,faqs=None):
 <div><a class="logo light" href="/"><span class="logo-mark">RQ</span><span class="logo-text">Rank<em>Quantic</em></span></a>
 <p>Local SEO and websites that turn Google searches into phone calls. Serving local businesses across the US, UK and Australia.</p>
 <p><a href="tel:+12066385917" class="footer-mail">+1 (206) 638-5917</a><br><a href="mailto:info@rankquantic.com" class="footer-mail">info@rankquantic.com</a></p></div>
-<div><h3>Services</h3><a href="/services.html#local-seo">Local SEO</a><a href="/services.html#gbp">Google Business Profile</a><a href="/services.html#web-design">Website Design</a><a href="/contact.html#audit">Free visibility audit</a><a href="/pricing.html">Pricing</a></div>
-<div><h3>Portfolio</h3><a href="/work.html">All live work</a><a href="/work.html#estimating">Construction and estimating</a><a href="/work.html#education">Education</a><a href="/work.html#local">Local businesses</a></div>
-<div><h3>Company</h3><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/contact.html#audit">Get my free audit</a><a href="/pricing.html">Pricing</a></div>
+<div><h3>Services</h3><a href="/services#local-seo">Local SEO</a><a href="/services#gbp">Google Business Profile</a><a href="/services#web-design">Website Design</a><a href="/contact#audit">Free visibility audit</a><a href="/pricing">Pricing</a></div>
+<div><h3>Portfolio</h3><a href="/work">All live work</a><a href="/work#estimating">Construction and estimating</a><a href="/work#education">Education</a><a href="/work#local">Local businesses</a></div>
+<div><h3>Company</h3><a href="/about">About</a><a href="/contact">Contact</a><a href="/contact#audit">Get my free audit</a><a href="/pricing">Pricing</a></div>
 </div><div class="wrap footer-bottom"><span>&copy; 2026 RankQuantic. All rights reserved.</span><span>No ranking guarantees. Who we are and how we work.</span></div></footer>
-<a class="sticky-cta" href="/contact.html#audit">Get my free audit</a>
+<a class="sticky-cta" href="/contact#audit">Get my free audit</a>
 <script src="/main.js" defer></script></body></html>"""
 
 def faq_html(faqs):
@@ -116,7 +116,7 @@ def faq_html(faqs):
     return f'<section class="section"><div class="wrap narrow"><p class="eyebrow reveal">Questions</p><h2 class="reveal">Before you ask, here are the honest answers</h2><div class="faq reveal">{items}</div></div></section>'
 
 def cta(title="Find out exactly why competitors are getting your calls",text="Get a free website and Google visibility audit. We check your site, your Google profile and the competitors above you, then send you the list of what we would fix first, in order. Read it, use it yourself if you like. Nobody will chase you."):
-    return f'<section class="cta-band"><div class="wrap cta-inner"><div class="reveal"><h2>{title}</h2><p>{text}</p></div><a class="btn btn-light reveal" href="/contact.html#audit">Claim my free audit</a></div></section>'
+    return f'<section class="cta-band"><div class="wrap cta-inner"><div class="reveal"><h2>{title}</h2><p>{text}</p></div><a class="btn btn-light reveal" href="/contact#audit">Claim my free audit</a></div></section>'
 
 def work_card(tag,name,desc,url=None,visual="",vclass=""):
     browser=f'<div class="work-browser"><i></i><i></i><i></i><span>{esc(url.replace("https://","")) if url else "live website"}</span></div>'
@@ -140,7 +140,7 @@ home_body=f"""
 <span class="hero-badge"><i></i> Local SEO + websites for local businesses</span>
 <h1>Your competitors are getting the <span class="grad">calls that should be yours.</span></h1>
 <p class="lead">Search for your own service in your own town. Three businesses show up on the map before anything else, and they split most of the calls between them. Our job is to get you into that group, and make sure your website does not waste the click when it comes.</p>
-<div class="hero-actions"><a class="btn" href="/contact.html#audit">Get my free audit</a><a class="btn btn-ghost" href="/work.html">See our work</a></div>
+<div class="hero-actions"><a class="btn" href="/contact#audit">Get my free audit</a><a class="btn btn-ghost" href="/work">See our work</a></div>
 <ul class="hero-points"><li>Free audit, no obligation</li><li>Pricing agreed before work</li><li>Monthly report you can actually read</li></ul>
 </div>
 <div class="glass-card reveal in">
@@ -159,7 +159,7 @@ home_body=f"""
 <li><div><strong>Competitor gap</strong><span>Reviews, categories, pages - what the top three have that you do not</span></div></li>
 <li><div><strong>Fix-first list</strong><span>What to fix first, second and third, and what can wait</span></div></li>
 </ul>
-<a href="/contact.html#audit">Start with the free audit &#8594;</a>
+<a href="/contact#audit">Start with the free audit &#8594;</a>
 </div>
 </div></section>
 
@@ -187,9 +187,9 @@ home_body=f"""
 <p class="eyebrow reveal">What we do</p><h2 class="reveal">Three services. That is the whole list.</h2>
 <p class="section-lead reveal">We do not sell bundles padded out with things you do not need. The audit shows where your problem actually is, and we start with that one.</p>
 <div class="grid3">
-<article class="service-card reveal"><span class="num">01</span><h3>Local SEO</h3><p>Pages for each service and each town you cover, written around the searches that end in a phone call. Plus the unglamorous fixes - indexing, speed, broken links - that quietly hold sites back.</p><a href="/services.html#local-seo">Local SEO details &#8594;</a></article>
-<article class="service-card reveal d1"><span class="num">02</span><h3>Google Business Profile</h3><p>Right categories, services filled in properly, real photos, and a steady way of asking happy customers for reviews. Small things, but together they decide who shows on the map.</p><a href="/services.html#gbp">Profile optimisation &#8594;</a></article>
-<article class="service-card reveal d2"><span class="num">03</span><h3>Websites that convert</h3><p>A site that loads fast, says what you do and what it costs, and puts the call button where a thumb can reach it. Pretty is fine. Usable pays better.</p><a href="/services.html#web-design">Website design &#8594;</a></article>
+<article class="service-card reveal"><span class="num">01</span><h3>Local SEO</h3><p>Pages for each service and each town you cover, written around the searches that end in a phone call. Plus the unglamorous fixes - indexing, speed, broken links - that quietly hold sites back.</p><a href="/services#local-seo">Local SEO details &#8594;</a></article>
+<article class="service-card reveal d1"><span class="num">02</span><h3>Google Business Profile</h3><p>Right categories, services filled in properly, real photos, and a steady way of asking happy customers for reviews. Small things, but together they decide who shows on the map.</p><a href="/services#gbp">Profile optimisation &#8594;</a></article>
+<article class="service-card reveal d2"><span class="num">03</span><h3>Websites that convert</h3><p>A site that loads fast, says what you do and what it costs, and puts the call button where a thumb can reach it. Pretty is fine. Usable pays better.</p><a href="/services#web-design">Website design &#8594;</a></article>
 </div></div></section>
 
 <section class="section alt"><div class="wrap">
@@ -210,7 +210,7 @@ home_body=f"""
 {work_card("Online education","The Quran Education","Course and location pages, enrolment funnel and learning platform for students in multiple countries.","https://thequraneducation.com","The Quran Education","v3")}
 {work_card("Local retail - Singapore","Kinghall","Local business website with product and promotion pages, built for neighbourhood search visibility.","https://kinghall.com","Kinghall","v4")}
 </div>
-<p class="reveal btn-row"><a class="btn btn-outline" href="/work.html">View full portfolio</a></p>
+<p class="reveal btn-row"><a class="btn btn-outline" href="/work">View full portfolio</a></p>
 </div></section>
 
 <section class="section alt"><div class="wrap split">
@@ -223,7 +223,7 @@ home_body=f"""
 <li><a href="https://estimacraft.com" rel="noopener">estimacraft.com <span>&#8599;</span></a></li>
 <li><a href="https://thequraneducation.com" rel="noopener">thequraneducation.com <span>&#8599;</span></a></li>
 <li><a href="https://kinghall.com" rel="noopener">kinghall.com <span>&#8599;</span></a></li></ul>
-<a href="/work.html">See the full portfolio &#8594;</a></div>
+<a href="/work">See the full portfolio &#8594;</a></div>
 </div></section>
 {faq_html(HOME_FAQS)}
 {cta()}
@@ -233,7 +233,7 @@ SERVICES_FAQS=[("Can I start with just one service?","Yes. Many clients start wi
 ("Do you write the content?","Yes. Service pages, location pages and FAQs are written for your customers first and search engines second, and you approve them before anything goes live."),
 ("Will I own my website?","Yes. Your domain, your website, your Google profile. If you ever leave, everything stays with you.")]
 services_body=f"""
-<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Services</p><h1>Everything a local business needs to get found and get called</h1><p class="lead">Most clients start with one of these, not all three. The audit tells us which one is costing you work right now.</p><a class="btn" href="/contact.html#audit">Get my free audit</a></div></section>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Services</p><h1>Everything a local business needs to get found and get called</h1><p class="lead">Most clients start with one of these, not all three. The audit tells us which one is costing you work right now.</p><a class="btn" href="/contact#audit">Get my free audit</a></div></section>
 <section class="section" id="local-seo"><div class="wrap split"><div class="reveal"><p class="eyebrow">Local SEO</p><h2>Show up when nearby customers search</h2><p>Think about how you find a plumber or a dentist. You look at the first few results, check the reviews, and call one. Local SEO is about being in that shortlist for the jobs worth having.</p></div>
 <ul class="ticks card-list reveal d1"><li>Keyword and competitor research for your area</li><li>Service and location pages that match buying intent</li><li>Technical fixes: speed, structure, indexing</li><li>Internal linking and content that answers real questions</li><li>Monthly visibility and enquiry reporting</li></ul></div></section>
 <section class="section alt" id="gbp"><div class="wrap split"><div class="reveal"><p class="eyebrow">Google Business Profile</p><h2>Win the map pack, where the calls are</h2><p>For a lot of trades and clinics, the Google profile brings in more calls than the website does. It is also the part most businesses set up once and never touch again.</p></div>
@@ -255,9 +255,9 @@ pricing_body=f"""
 <button data-mode="oneoff" aria-pressed="false">One-off website</button>
 </div></div>
 <div class="price-grid">
-<article class="price-card reveal" data-type="monthly"><h3>Local Launch</h3><p class="price">from $399<span>/month</span></p><p>For single-location businesses getting their foundations right.</p><ul class="ticks"><li>Google Business Profile optimisation</li><li>Website technical fixes</li><li>Core service page improvements</li><li>Monthly report</li></ul><a class="btn btn-outline" href="/contact.html#audit">Start with free audit</a></article>
-<article class="price-card featured reveal d1" data-type="monthly"><p class="badge">Most popular</p><h3>Local Growth</h3><p class="price">from $799<span>/month</span></p><p>For businesses ready to compete for the map pack and page one.</p><ul class="ticks"><li>Everything in Local Launch</li><li>Service and location page build-out</li><li>Review and content system</li><li>Competitor tracking</li><li>Monthly strategy call</li></ul><a class="btn" href="/contact.html#audit">Start with free audit</a></article>
-<article class="price-card reveal d2" data-type="oneoff"><h3>Website Project</h3><p class="price">from $1,499<span> one-off</span></p><p>A fast, mobile-first website built to convert, SEO-ready from day one.</p><ul class="ticks"><li>Design, copy structure and build</li><li>Quote and contact forms</li><li>Google profile alignment</li><li>Launch checks and training</li></ul><a class="btn btn-outline" href="/contact.html">Request a quote</a></article>
+<article class="price-card reveal" data-type="monthly"><h3>Local Launch</h3><p class="price">from $399<span>/month</span></p><p>For single-location businesses getting their foundations right.</p><ul class="ticks"><li>Google Business Profile optimisation</li><li>Website technical fixes</li><li>Core service page improvements</li><li>Monthly report</li></ul><a class="btn btn-outline" href="/contact#audit">Start with free audit</a></article>
+<article class="price-card featured reveal d1" data-type="monthly"><p class="badge">Most popular</p><h3>Local Growth</h3><p class="price">from $799<span>/month</span></p><p>For businesses ready to compete for the map pack and page one.</p><ul class="ticks"><li>Everything in Local Launch</li><li>Service and location page build-out</li><li>Review and content system</li><li>Competitor tracking</li><li>Monthly strategy call</li></ul><a class="btn" href="/contact#audit">Start with free audit</a></article>
+<article class="price-card reveal d2" data-type="oneoff"><h3>Website Project</h3><p class="price">from $1,499<span> one-off</span></p><p>A fast, mobile-first website built to convert, SEO-ready from day one.</p><ul class="ticks"><li>Design, copy structure and build</li><li>Quote and contact forms</li><li>Google profile alignment</li><li>Launch checks and training</li></ul><a class="btn btn-outline" href="/contact">Request a quote</a></article>
 </div>
 <p class="note reveal">Multi-location and competitive markets are quoted individually, typically from $1,299/month. Prices in USD; UK and AU clients quoted in local currency on request.</p>
 </div></section>
@@ -265,7 +265,7 @@ pricing_body=f"""
 """
 
 work_body=f"""
-<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Portfolio</p><h1>Real websites, designed, built and grown by us</h1><p class="lead">Everything below is live. Construction firms, an education provider, a Singapore retailer, a clinic. Open a few and see how they load, how they read, how easy they are to contact.</p><a class="btn" href="/contact.html#audit">Get my free audit</a></div></section>
+<section class="page-hero"><div class="wrap narrow"><p class="eyebrow light">Portfolio</p><h1>Real websites, designed, built and grown by us</h1><p class="lead">Everything below is live. Construction firms, an education provider, a Singapore retailer, a clinic. Open a few and see how they load, how they read, how easy they are to contact.</p><a class="btn" href="/contact#audit">Get my free audit</a></div></section>
 <section class="section" id="estimating"><div class="wrap">
 <p class="eyebrow reveal">Construction and estimating brands</p><h2 class="reveal">Websites built to win quote requests</h2>
 <div class="grid2 grid-gap-top">
@@ -286,7 +286,7 @@ work_body=f"""
 {work_card("Design - Development - SEO","Kinghall","Singapore local retail website: product and promotion pages, seasonal campaigns and neighbourhood search visibility work.","https://kinghall.com","Kinghall","v4")}
 {work_card("Design - Development - Forms","PackWorksCo","Custom packaging website with product pages and direct enquiry forms wired to the business inbox.","https://packworksco.com","PackWorksCo")}
 {work_card("Content - SEO","Skintastic","Aesthetic clinic content system: a daily blog programme written around the searches local patients actually make.","https://skintastic.com.pk","Skintastic","v2")}
-<article class="work-card reveal"><div class="work-browser"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="work-visual v-cta">Next project: yours</div><div class="work-body"><p class="tag">Your business here</p><h3>Start with the free audit</h3><p>We will show you exactly what your website and Google presence need, then build it with you.</p><a href="/contact.html#audit">Claim my free audit &#8594;</a></div></article>
+<article class="work-card reveal"><div class="work-browser"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="work-visual v-cta">Next project: yours</div><div class="work-body"><p class="tag">Your business here</p><h3>Start with the free audit</h3><p>We will show you exactly what your website and Google presence need, then build it with you.</p><a href="/contact#audit">Claim my free audit &#8594;</a></div></article>
 </div>
 <div class="honest-box reveal"><h3>Why no big result numbers here?</h3><p>You have seen those pages: 412% more traffic, 8x more leads, no dates, no source. We cannot prove numbers like that for someone else's business, so we do not print them. What we will do is report your numbers, from your own accounts, every month.</p></div>
 </div></section>
@@ -333,11 +333,11 @@ contact_body=f"""
 
 PAGES=[
 ("index.html","Local SEO and Websites That Get Calls | RankQuantic","RankQuantic helps local businesses win Google Maps and search with local SEO, Google profile optimisation and websites built to convert. Free audit.","/",home_body,HOME_FAQS),
-("services.html","Local SEO, Web Design and GBP Services | RankQuantic","Local SEO, Google Business Profile optimisation and conversion-focused websites for local businesses in the US, UK and Australia. Start with a free audit.","/services.html",services_body,SERVICES_FAQS),
-("pricing.html","Local SEO and Website Pricing | RankQuantic","Transparent starting prices: local SEO from $399/month, websites from $1,499. Exact quote after your free website and Google visibility audit.","/pricing.html",pricing_body,PRICING_FAQS),
-("work.html","Portfolio: Live Websites We Built | RankQuantic","See live websites built and managed by RankQuantic across construction, education and local services. No invented case studies, just real work.","/work.html",work_body,None),
-("about.html","About RankQuantic: Honest Local SEO Agency","RankQuantic is a small local SEO and web design agency. Free audit first, pricing in writing, no ranking guarantees and no invented numbers.","/about.html",about_body,None),
-("contact.html","Free Website and Google Audit | RankQuantic","Request a free website and Google visibility audit. We check your site, Google profile and competitors, then send a plain-English fix list.","/contact.html",contact_body,None),
+("services.html","Local SEO, Web Design and GBP Services | RankQuantic","Local SEO, Google Business Profile optimisation and conversion-focused websites for local businesses in the US, UK and Australia. Start with a free audit.","/services",services_body,SERVICES_FAQS),
+("pricing.html","Local SEO and Website Pricing | RankQuantic","Transparent starting prices: local SEO from $399/month, websites from $1,499. Exact quote after your free website and Google visibility audit.","/pricing",pricing_body,PRICING_FAQS),
+("work.html","Portfolio: Live Websites We Built | RankQuantic","See live websites built and managed by RankQuantic across construction, education and local services. No invented case studies, just real work.","/work",work_body,None),
+("about.html","About RankQuantic: Honest Local SEO Agency","RankQuantic is a small local SEO and web design agency. Free audit first, pricing in writing, no ranking guarantees and no invented numbers.","/about",about_body,None),
+("contact.html","Free Website and Google Audit | RankQuantic","Request a free website and Google visibility audit. We check your site, Google profile and competitors, then send a plain-English fix list.","/contact",contact_body,None),
 ]
 for fname,title,meta,path,body,faqs in PAGES:
     with open(os.path.join(OUT,fname),"w") as fh: fh.write(layout(title,meta,path,body,faqs))
