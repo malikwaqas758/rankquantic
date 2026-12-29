@@ -94,17 +94,25 @@ faqs.forEach(function(d){d.addEventListener("toggle",function(){
   if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});
 });});
 
-/* Contact form: mailto compose */
+/* Contact form: sends to info@rankquantic.com (Forward Email mailbox) */
 var form=document.getElementById("audit-form");
 if(form){form.addEventListener("submit",function(e){
   e.preventDefault();
-  var f=new FormData(form);
-  var subject="Free audit request - "+(f.get("business")||"New enquiry");
-  var lines=["Name: "+(f.get("name")||""),"Business: "+(f.get("business")||""),
-    "Website: "+(f.get("website")||"None"),"Email: "+(f.get("email")||""),
-    "City and main service: "+(f.get("service")||""),"","Biggest problem right now:",(f.get("message")||"")];
-  window.location.href="mailto:info@rankquantic.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
   var note=document.getElementById("form-note");
-  if(note)note.textContent="Your email app should open with the request ready to send. If it does not, email info@rankquantic.com directly.";
+  var btn=form.querySelector("button[type=submit]");
+  if(btn){btn.disabled=true;btn.textContent="Sending...";}
+  fetch("https://formsubmit.co/ajax/info@rankquantic.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    if(d&&(d.success==="true"||d.success===true)){
+      form.reset();
+      if(note)note.textContent="Request sent. We reply within one business day from info@rankquantic.com.";
+      if(btn)btn.textContent="Request sent";
+    }else{throw new Error("send failed");}
+  })
+  .catch(function(){
+    if(note)note.textContent="Sending failed. Please email info@rankquantic.com directly or call +1 (206) 638-5917.";
+    if(btn){btn.disabled=false;btn.textContent="Send my free audit request";}
+  });
 });}
 })();
