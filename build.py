@@ -68,12 +68,12 @@ DRAWER="""
 <a href="/contact.html">Contact</a>
 </nav>
 <div class="drawer-foot"><a class="btn" href="/contact.html#audit">Get my free audit</a>
-<p>or email <a href="mailto:hello@rankquantic.com">hello@rankquantic.com</a></p></div>
+<p>Call or WhatsApp <a href="tel:+12066385917">+1 (206) 638-5917</a><br>or email <a href="mailto:hello@rankquantic.com">hello@rankquantic.com</a></p></div>
 </aside>"""
 
 def layout(title,meta,path,body,faqs=None):
     assert len(title)<=60,(title,len(title)); assert len(meta)<=160,(meta,len(meta))
-    schemas=[{"@context":"https://schema.org","@type":"ProfessionalService","name":"RankQuantic","url":BASE,"email":"hello@rankquantic.com","description":"Local SEO, Google Business Profile and website design for local businesses in the US, UK and Australia.","areaServed":["US","GB","AU"],"serviceType":["Local SEO","Website Design","Google Business Profile Optimization"]}]
+    schemas=[{"@context":"https://schema.org","@type":"ProfessionalService","name":"RankQuantic","url":BASE,"email":"hello@rankquantic.com","telephone":"+1-206-638-5917","description":"Local SEO, Google Business Profile and website design for local businesses in the US, UK and Australia.","areaServed":["US","GB","AU"],"serviceType":["Local SEO","Website Design","Google Business Profile Optimization"]}]
     if faqs: schemas.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]})
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -103,7 +103,7 @@ def layout(title,meta,path,body,faqs=None):
 <footer><div class="wrap footer-grid">
 <div><a class="logo light" href="/"><span class="logo-mark">RQ</span><span class="logo-text">Rank<em>Quantic</em></span></a>
 <p>Local SEO and websites that turn Google searches into phone calls. Serving local businesses across the US, UK and Australia.</p>
-<p><a href="mailto:hello@rankquantic.com" class="footer-mail">hello@rankquantic.com</a></p></div>
+<p><a href="tel:+12066385917" class="footer-mail">+1 (206) 638-5917</a><br><a href="mailto:hello@rankquantic.com" class="footer-mail">hello@rankquantic.com</a></p></div>
 <div><h3>Services</h3><a href="/services.html#local-seo">Local SEO</a><a href="/services.html#gbp">Google Business Profile</a><a href="/services.html#web-design">Website Design</a><a href="/contact.html#audit">Free visibility audit</a><a href="/pricing.html">Pricing</a></div>
 <div><h3>Portfolio</h3><a href="/work.html">All live work</a><a href="/work.html#estimating">Construction and estimating</a><a href="/work.html#education">Education</a><a href="/work.html#local">Local businesses</a></div>
 <div><h3>Company</h3><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/contact.html#audit">Get my free audit</a><a href="/pricing.html">Pricing</a></div>
@@ -316,7 +316,7 @@ contact_body=f"""
 <label>City and main service<input name="service" placeholder="Austin - emergency plumbing"></label>
 <label>What is your biggest problem right now?<textarea name="message" rows="4" placeholder="Competitors show above us on Google Maps and calls have dropped..."></textarea></label>
 <button class="btn" type="submit">Send my free audit request</button>
-<p class="micro" id="form-note">Prefer email? Write to <a href="mailto:hello@rankquantic.com">hello@rankquantic.com</a>. We reply within one business day.</p>
+<p class="micro" id="form-note">Prefer to talk? Call or WhatsApp <a href="tel:+12066385917">+1 (206) 638-5917</a>, or email <a href="mailto:hello@rankquantic.com">hello@rankquantic.com</a>. We reply within one business day.</p>
 </form>
 <div class="reveal d1"><h2>What happens next</h2>
 <div class="steps vertical">
