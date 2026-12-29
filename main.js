@@ -103,8 +103,8 @@ if(form){form.addEventListener("submit",function(e){
   var lines=["Name: "+(f.get("name")||""),"Business: "+(f.get("business")||""),
     "Website: "+(f.get("website")||"None"),"Email: "+(f.get("email")||""),
     "City and main service: "+(f.get("service")||""),"","Biggest problem right now:",(f.get("message")||"")];
-  window.location.href="mailto:hello@rankquantic.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+  window.location.href="mailto:info@rankquantic.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
   var note=document.getElementById("form-note");
-  if(note)note.textContent="Your email app should open with the request ready to send. If it does not, email hello@rankquantic.com directly.";
+  if(note)note.textContent="Your email app should open with the request ready to send. If it does not, email info@rankquantic.com directly.";
 });}
 })();
