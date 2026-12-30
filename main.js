@@ -111,7 +111,7 @@ if(form){form.addEventListener("submit",function(e){
     }else{throw new Error("send failed");}
   })
   .catch(function(){
-    if(note)note.textContent="Sending failed. Please email info@rankquantic.com directly or call +1 (206) 638-5917.";
+    if(note)note.textContent="Sending failed. Please email info@rankquantic.com directly or call +1 (914) 240-8396.";
     if(btn){btn.disabled=false;btn.textContent="Send my free audit request";}
   });
 });}
