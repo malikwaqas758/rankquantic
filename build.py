@@ -6,6 +6,8 @@ import json, os, html, shutil
 ROOT=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(ROOT,"dist")
 os.makedirs(OUT,exist_ok=True)
 BASE="https://rankquantic.com"
+SOCIAL=[("LinkedIn","https://www.linkedin.com/company/rankquantic/"),("Instagram","https://www.instagram.com/rankquantic/"),("Facebook","https://www.facebook.com/profile.php?id=61598052516046"),("YouTube","https://www.youtube.com/@rankquantic")]
+INDEXNOW_KEY="23cf1d2f3fbf7804fcfa36ace79d2583"
 def esc(s): return html.escape(s,quote=True)
 
 MEGA_SERVICES="""
@@ -77,13 +79,15 @@ DRAWER="""
 
 def layout(title,meta,path,body,faqs=None):
     assert len(title)<=60,(title,len(title)); assert len(meta)<=160,(meta,len(meta))
-    schemas=[{"@context":"https://schema.org","@type":"ProfessionalService","name":"RankQuantic","url":BASE,"email":"info@rankquantic.com","telephone":"+1-914-240-8396","description":"Local SEO, Google Business Profile and website design for local businesses in the US, UK and Australia.","areaServed":["US","GB","AU"],"serviceType":["Local SEO","Website Design","Google Business Profile Optimization"]}]
+    schemas=[{"@context":"https://schema.org","@type":"ProfessionalService","name":"RankQuantic","url":BASE,"email":"info@rankquantic.com","telephone":"+1-914-240-8396","description":"Local SEO, Google Business Profile and website design for local businesses in the US, UK and Australia.","areaServed":["US","GB","AU"],"serviceType":["Local SEO","Website Design","Google Business Profile Optimization"],"sameAs":[u for _,u in SOCIAL]}]
     if faqs: schemas.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]})
+    social_links="".join(f'<a href="{u}" rel="noopener">{n}</a>' for n,u in SOCIAL)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(meta)}">
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/images/hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(meta)}"><meta name="twitter:image" content="{BASE}/images/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
@@ -110,7 +114,7 @@ def layout(title,meta,path,body,faqs=None):
 <p><a href="tel:+19142408396" class="footer-mail">+1 (914) 240-8396</a><br><a href="mailto:info@rankquantic.com" class="footer-mail">info@rankquantic.com</a></p></div>
 <div><h3>Services</h3><a href="/services/local-seo">Local SEO</a><a href="/services/google-business-profile">Google Business Profile</a><a href="/services/website-design">Website Design</a><a href="/services/free-audit">Free visibility audit</a><a href="/pricing">Pricing</a></div>
 <div><h3>Portfolio</h3><a href="/work">All live work</a><a href="/work/fandk-estimatings">F&amp;K Estimatings</a><a href="/work/estimacraft">Estimacraft</a><a href="/work/the-quran-education">The Quran Education</a><a href="/work/kinghall">Kinghall</a><a href="/work/packworksco">PackWorksCo</a></div>
-<div><h3>Company</h3><a href="/about">About</a><a href="/contact">Contact</a><a href="/services/free-audit">Get my free audit</a><a href="/pricing">Pricing</a></div>
+<div><h3>Company</h3><a href="/about">About</a><a href="/contact">Contact</a><a href="/services/free-audit">Get my free audit</a><a href="/pricing">Pricing</a><h3>Follow us</h3>{social_links}</div>
 </div><div class="wrap footer-bottom"><span>&copy; 2026 RankQuantic. All rights reserved.</span><span>No ranking guarantees. Who we are and how we work.</span></div></footer>
 <a class="sticky-cta" href="/services/free-audit">Get my free audit</a>
 <script src="/main.js" defer></script></body></html>"""
@@ -602,6 +606,7 @@ for fn in sorted(os.listdir(img_src)):
 urls="\n".join(f"  <url><loc>{BASE}{p}</loc></url>" for _,_,_,p,_,_ in PAGES)
 open(os.path.join(OUT,"sitemap.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+open(os.path.join(OUT,f"{INDEXNOW_KEY}.txt"),"w").write(INDEXNOW_KEY)
 open(os.path.join(OUT,"favicon.svg"),"w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#081631"/><text x="32" y="42" font-family="Arial" font-size="26" font-weight="800" fill="#ff8a3d" text-anchor="middle">RQ</text></svg>')
 print(f"Built {len(PAGES)} pages into dist/")
 for fname,title,meta,path,_,_ in PAGES: print(fname,"title",len(title),"meta",len(meta))
